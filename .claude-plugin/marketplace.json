@@ -1,0 +1,19 @@
+{
+  "name": "call-a-human",
+  "description": "Call a Human plugins for Claude Code: one for customers, one for experts.",
+  "owner": {
+    "name": "Call a Human"
+  },
+  "plugins": [
+    {
+      "name": "call-a-human",
+      "source": "./plugin",
+      "description": "Get a human expert on a short call from inside Claude Code."
+    },
+    {
+      "name": "call-a-human-expert",
+      "source": "./plugins/expert",
+      "description": "For Call a Human experts: payouts, open requests, your calls and earnings."
+    }
+  ]
+}
