@@ -2,7 +2,7 @@
 name: take-calls
 description: For Call a Human experts. Get set up to be paid, see open requests and accept or pass, see your calls and earnings, edit your profile, step away from requests, and rate customers. Use when the person types /call-a-human-expert:take-calls, or, as a Call a Human expert, asks about open requests, bounties, their calls, earnings or payouts.
 argument-hint: "[requests | earnings | payouts | profile | away | back]"
-allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__list_open_bounties mcp__plugin_call-a-human-expert_call-a-human-expert__get_expert_calls mcp__plugin_call-a-human-expert_call-a-human-expert__get_payout_link mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_profile Bash(sleep 5)
+allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__list_open_bounties mcp__plugin_call-a-human-expert_call-a-human-expert__get_expert_calls mcp__plugin_call-a-human-expert_call-a-human-expert__get_payout_link mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_pay mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_profile Bash(sleep 5)
 ---
 
 # Call a Human: take calls
@@ -26,6 +26,7 @@ this list.
 | `accept_bounty` | Takes a request. The first expert to accept gets it. Returns the expert's room link. Input: `ticket_id`. |
 | `pass_bounty` | Passes on a request. Input: `ticket_id`. |
 | `get_expert_calls` | The expert's calls with earnings, payout status and stars, plus totals and rating. |
+| `get_my_pay` | Team plans: the expert's logged minutes and pay per pay period (paid on the 1st and 15th), and whether each was paid. |
 | `get_my_profile` | The expert's own profile as customers see it, the phone, and whether they are taking calls. |
 | `update_my_profile` | Changes name, topics, bio, phone or links. Only the fields given change. |
 | `set_availability` | `taking_calls` false steps away (for `away_hours`, or until switched back); true comes back. |
@@ -50,6 +51,9 @@ Call `get_account`.
 
 Call `get_payout_link`.
 
+- It answers that no payout setup is needed (Call a Human experts on the team are paid directly): say nothing
+  about payouts, leave **Payout dashboard** out of the menu, and go straight to step 3. In this case "My calls
+  and earnings" uses `get_my_pay` for the money (below).
 - `payouts_ready` is false: this is onboarding. Say: "Requests reach you only once this is done: set up where you get paid. It
   takes about five minutes on Stripe: your bank or debit card, and an ID check. Stripe holds these details,
   not Call a Human." Give the link as a markdown link with the text **Set up payouts**, exactly as returned,
@@ -110,6 +114,10 @@ Call `get_expert_calls`. Show the totals first, money in dollars:
 
 Then the calls, newest first, one line each: date, customer, minutes, earned, payout status. A declined
 charge earns nothing, so say so plainly when a call shows 0.
+
+When there is no payout setup (team experts), the money comes from `get_my_pay` instead: one line per period,
+newest first: dates, calls, minutes, pay, and "paid" or "paid on {payday}". Leave out the Stripe and held lines
+and the earned column from `get_expert_calls`.
 
 To rate a customer: after the list, offer "Rate a customer from one of these calls?" Show the stars and the line,
 get a yes, then call `rate_call` with that call's `call_id`. The line goes to the Call a Human team, not the

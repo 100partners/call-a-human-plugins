@@ -2,7 +2,7 @@
 name: request-expert
 description: Get a human expert on a short call about what the person is working on. Use when the person types /call-a-human:request-expert, or asks to talk to a human, a real person or an expert about their work.
 argument-hint: "[what you need help with]"
-allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_card_link mcp__plugin_call-a-human_call-a-human__how_it_works mcp__plugin_call-a-human_call-a-human__check_ticket mcp__plugin_call-a-human_call-a-human__get_past_calls mcp__plugin_call-a-human_call-a-human__get_past_experts Bash(sleep 5) Bash(date -u +%FT%TZ)
+allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_minutes mcp__plugin_call-a-human_call-a-human__list_team mcp__plugin_call-a-human_call-a-human__get_card_link mcp__plugin_call-a-human_call-a-human__how_it_works mcp__plugin_call-a-human_call-a-human__check_ticket mcp__plugin_call-a-human_call-a-human__get_past_calls mcp__plugin_call-a-human_call-a-human__get_past_experts Bash(sleep 5) Bash(date -u +%FT%TZ)
 ---
 
 # Call a Human
@@ -34,15 +34,28 @@ the names below (for example `mcp__plugin_call-a-human_call-a-human__get_account
 | `get_recap` | The recap and transcript of a finished call. Coming with the call room. |
 | `rate_call` | Saves the person's rating of the expert on a finished call. Input: `call_id` (from `get_past_calls`), `stars` 1 to 5, optional `review`. Once per call. |
 | `contact_support` | Sends a help request to the Call a Human team (question, problem with a call, billing, account). They reply by email. |
+| `get_minutes` | Team plans: the team's plan, minutes left, free first call, auto top-up, the person's role, and the four plans (Bronze, Silver, Gold, Platinum). Read-only. |
+| `choose_plan` | Admins: a private link to pay for a plan, or, with a plan running, a change of plan (needs the confirm text it returns). Input: `plan`. |
+| `top_up` | Admins: buys hours at the plan's rate. Call without `confirm` for the price and confirm text; again with it only after a yes. |
+| `set_auto_top_up` | Admins: auto top-up on or off. Input: `on`. |
+| `manage_billing` | Admins: a private link to Stripe's billing page (card, invoices, cancel). |
+| `list_team`, `invite_teammate`, `remove_teammate`, `rename_team` | The team. Inviting, removing and renaming are for admins. |
+
+`get_account` says how the person is billed in `billing`:
+
+- `team_minutes`: Call a Human is sold to teams. The team's plan pays: its minutes are shared by everyone on it,
+  and the team's first call is free, any length. No card is asked per person, so skip every card step below
+  (2d, the card refusal in 3b, the hold in step 5). "Team plans" below covers the rest.
+- `per_call`: each call is charged to the person's own card after it ends. Follow the card steps as written.
 
 If a tool's own description or input differs from this table, the tool is right.
 
 If none of these tools are in your tool list, the connection is not signed in. Tell the person:
 
-> Call a Human is not connected yet. Type `/mcp`, pick `call-a-human`, and sign in with the email your invite
-> was sent to. Then run `/call-a-human:request-expert` again.
+> Call a Human is not connected yet. Type `/mcp`, pick `call-a-human`, and sign in with your work email. Then
+> run `/call-a-human:request-expert` again.
 
-Then stop. Call a Human is invite-only. If sign-in says there is no account, the person needs an invite first.
+Then stop. Where Call a Human is invite-only, sign-in says when the email has no account and needs an invite.
 
 ## Privacy rules
 
@@ -115,6 +128,8 @@ person has just seen.
 
 Call `get_account` and `how_it_works`.
 
+- `billing` is `team_minutes` and `team` is null: the person's company already has a team they are not on.
+  Tell them `team_note` in one or two lines and stop.
 - `profile_confirmed` is false: this is the first run. Go to step 2.
 - `profile_confirmed` is true and `card_on_file` is false: go to 2d, then step 3.
 - `profile_confirmed` is true and a card is on file: go to step 3.
@@ -226,6 +241,12 @@ What to do with the answer:
 
 ### 2d. Save a card
 
+With `billing` `team_minutes`, there is no card step. Instead, if `team.your_role` is `admin` and `team.joined_now`
+is true (the person just started the team), ask once: "Anyone on your team you want to add? They share the
+team's minutes and can ask for an expert the same way." For each email they give, show the list and, after a
+yes, call `invite_teammate` (member unless they say admin). Then go to step 3. Skip this question when the
+person signed up with a personal address (gmail.com and the like) unless they bring up a team.
+
 `get_account` says whether a card is on file (`card_on_file`). If it is, go to step 3.
 
 If not, this is the last setup step, so the first request can go straight out. Call `get_card_link` and show
@@ -327,6 +348,18 @@ or cancel it with `cancel_ticket`. Do not create a second ticket until the first
 
 If `create_ticket` says to save the profile first, go back to step 2.
 
+With team plans, `create_ticket` may refuse because the team has no minutes for it. The request was not sent;
+keep the approved text.
+
+- "free first call is used, and the team has no plan yet": show the plans card from "Team plans" below. An admin
+  picks a plan there; a member is told to ask a team admin (`list_team` names them).
+- "minutes are used up": an admin is offered a top-up or auto top-up ("Team plans" below); a member is told to
+  ask an admin.
+- "Someone on the team is using the free first call right now": say so, and offer to try again after that call.
+
+After a plan or a top-up goes through, call `create_ticket` again with the same approved text. They already said
+yes to it, so do not ask again unless a word changed.
+
 If `create_ticket` says a card on file is needed, the request was not sent. Its answer has the person's own card
 link. Show it in one short card and nothing else:
 
@@ -350,8 +383,8 @@ the link the same way.
 
 Tell the person once, when the search starts:
 
-> Searching for an expert. I will check every few seconds and tell you as soon as someone accepts. Say "cancel"
-> at any time to stop.
+> Searching for an expert. Most requests are matched within 2 to 3 minutes. I will check every few seconds and
+> tell you as soon as someone accepts. Say "cancel" at any time to stop.
 
 Then repeat: wait 5 seconds and read the clock in one command, exactly `sleep 5 && date -u +%FT%TZ`, then call
 `check_ticket`. The command prints the time now in UTC, in the same form as `answer_by`, so when an expert
@@ -360,8 +393,12 @@ for every check. Stay quiet between the messages below.
 
 - `status` is `searching` and `owner_alerted` is false: keep checking.
 - `status` is `searching` and `owner_alerted` has just turned true (about 2 minutes in): tell the person once:
-  "No expert has accepted yet. Your request is still open and the owner of Call a Human has been told. I will
-  keep checking." Then keep checking.
+  "No expert has accepted yet. One may not be free right now. Your request is still open and the Call a Human
+  team has been told, so someone will get back to you. I will keep checking." Then keep checking.
+- `status` is `searching` and `booking_link` has just appeared (about 5 minutes in): tell the person once, with the
+  link as a markdown link exactly as returned (never open it): "No expert has picked this up in 5 minutes. If you
+  would rather not wait, [book a time with the Call a Human team]({booking_link}). Your request stays open, so I
+  will keep checking in case someone accepts." Then keep checking.
 - `status` is `matched`: stop checking and go to step 5 right away. The expert is held for 5 minutes.
 - `status` is `unfilled`: stop. Tell the person the request was closed without a call, and offer to send a new
   one.
@@ -404,7 +441,7 @@ minute is left, write "under a minute" in its place.
 
 - Picker (see "How to ask for a choice"): header `Expert`, question "{name} is held for you for about {N} more
   minutes. Take the call?" Options, in this order:
-  1. `Accept call` · "Start the call with {name}. {hold.line, shortened to: "{amount} is held on your card; only the minutes used are charged."}"
+  1. `Accept call` · "Start the call with {name}." Under per-call billing add {hold.line, shortened to: "{amount} is held on your card; only the minutes used are charged."}. Under team plans add "It uses your team's minutes." (or "It is your team's free first call." when it is).
   2. `Keep searching` · "Turn {name} down and look for another expert. You can do this once." Include this
      option only when `keep_searching_available` is true. When it is false, leave it out, so the picker has
      two options, and end the question with "Keep searching was already used once."
@@ -499,6 +536,54 @@ Topic: {question, problem with a call, billing, account or other}. The team repl
 
 After a clear yes, call `contact_support`. Say what it answered. Never put card numbers, passwords or keys in
 the message. If the tool is not in the tool list, give them the address camila@callahuman.co instead.
+
+## Team plans
+
+Only with `billing` `team_minutes`. Every number and price comes from `get_minutes` or `how_it_works`, word for word.
+
+**After the free first call.** When step 7 is done and `get_minutes` says `free_call_available` is false and
+`plan_active` is false, show the plans card once:
+
+`/call-a-human` · plans
+
+That was your team's free first call. To keep asking for experts, your team picks a plan. Minutes are shared by
+everyone on your team and roll over every month.
+
+- {plans[0].line}
+- {plans[1].line}
+- {plans[2].line}
+- {plans[3].line}
+
+(One line per entry of `plans`, in order. Never type a price yourself.)
+
+For an admin, ask which one (picker header `Plan`, one option per plan with its name as the label and its
+`monthly` and `hours` as the description, and a `Not now` option). After they pick, call `choose_plan` with it and
+give the link as a markdown link with the text **Start {plan name}**, exactly as returned; it works for one hour,
+never open it. Ask them to say **done** when they have paid, then call `get_minutes` and say the minutes left.
+For a member, say: "Ask a team admin to pick one in Claude." and name the admins from `list_team`.
+
+**Balance.** When the person asks about minutes, call `get_minutes` and answer in one or two lines: plan, minutes
+left (as hours and minutes), used in the last 30 days, auto top-up on or off. When `minutes_left` is under 30 and
+auto top-up is off, add one line offering a top-up (admins) or saying to ask an admin (members).
+
+**Top-up (admins).** Top-ups come in packs of 1, 5 or 10 hours at the plan's rate; `get_minutes` lists the team's
+packs and prices (`plans[].top_up_packs`). Ask which pack (picker header `Top-up`, one option per pack with its price,
+and `Not now`). Call `top_up` with that pack's `hours` and no `confirm`: it charges nothing and returns
+the price and `confirm_text`. Show "{hours} for {price}, charged now to your team's card." and ask (picker header
+`Top-up`, options `Buy` and `Not now`). Only after Buy, call `top_up` again with the same hours and `confirm` set to
+`confirm_text` exactly. Never send the confirm text without that yes. Then say what it answered.
+
+**Auto top-up (admins).** Say what it does and costs (from `get_minutes`: one hour at the plan's top-up rate when
+the team falls under 30 minutes) and turn it on or off with `set_auto_top_up` after a yes.
+
+**Change plan (admins).** `choose_plan` with the new plan and no `confirm` returns what changes and `confirm_text`.
+Show it, and only after a clear yes call again with `confirm` set to that text.
+
+**Billing (admins).** For the card, invoices or cancelling, call `manage_billing` and give the link as **Open
+billing**, exactly as returned, one hour, never opened by you.
+
+**The team.** `list_team` shows who is on it. Admins invite with `invite_teammate` and remove with
+`remove_teammate`, each after a yes that names the email.
 
 ## When something goes wrong
 
