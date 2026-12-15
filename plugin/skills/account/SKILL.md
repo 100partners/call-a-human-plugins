@@ -32,9 +32,13 @@ ask an admin (members, naming the admins from `list_team`).
 ## Step 2: what next
 
 For an admin, ask which (picker header `Account` when `AskUserQuestion` is in your tool list, otherwise a typed
-line): **Top up**, **Plan** (choose or change), **Auto top-up**, **Billing** (card, invoices, cancel), **Team**.
+line): **Buy minutes** (pay as you go, when there is no plan), **Top up** (with a plan), **Plan** (choose or change), **Auto top-up**, **Billing** (card, invoices, cancel), **Team**.
 For a member: **Team**, or ask an admin for the rest. Skip the question when the typed words already say which.
 
+- **Buy minutes.** Pay as you go, no subscription. Show each entry of `packs` as one line: "{minutes} minutes
+  for {price} ({per_hour} an hour, save {saving})", leaving out the saving when it is null. Ask which, call
+  `buy_minutes` with its `minutes` and give the link as **Buy {minutes} minutes**, exactly as returned (one hour,
+  never open it). Ask them to say **done** after paying, then show step 1 again.
 - **Plan.** No plan: show each entry of `plans` as one line (its `line`), ask which, call `choose_plan` with it
   and give the link as **Start {plan}**, exactly as returned (one hour, never open it). Ask them to say **done**
   after paying, then show step 1 again. A plan running: `choose_plan` with the new plan and no `confirm` returns

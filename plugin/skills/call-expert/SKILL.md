@@ -23,7 +23,7 @@ A tool's own description wins over this list.
 `get_account`, `get_first_call_ideas` (optional `website`), `how_it_works`, `save_profile` (`display_name`, `profile`), `create_ticket` (`request`, optional
 `expert_id`), `check_ticket`, `accept_match`, `keep_searching`, `cancel_ticket` (each `ticket_id`),
 `get_past_calls`, `get_past_experts`, `get_recap`, `rate_call` (`call_id`, `stars`, optional `review`),
-`contact_support`, `get_card_link`; team plans: `get_minutes`, `choose_plan`, `top_up`, `set_auto_top_up`,
+`contact_support`, `get_card_link`; team plans: `get_minutes`, `buy_minutes`, `choose_plan`, `top_up`, `set_auto_top_up`,
 `manage_billing`, `list_team`, `invite_teammate`, `remove_teammate`, `rename_team`.
 
 None of them in your tool list: say "Call a Human is not connected. Type `/mcp`, pick `call-a-human`, sign in,
@@ -157,9 +157,12 @@ lower rating ask the stars and an optional line first. Already rated (from the e
 
 Only when `billing` is `team_minutes`. Numbers and prices only from `get_minutes`, word for word.
 
-- **No plan after the free call:** one card, one line per `plans[].line`. Admin: picker header `Plan`, one option
-  per plan; `choose_plan`, give the link as **Start {plan}** (one hour, never open it), and on **done** send the
-  request. Member: "Ask a team admin to pick one." and name the admins.
+- **No minutes and no plan after the free call:** one card with two parts. **Pay as you go:** one line per
+  `packs` entry ("{minutes} minutes for {price}, {per_hour} an hour", plus "save {saving}" when not null).
+  **Team plans:** one line per `plans[].line`. Admin: picker header `Minutes`, options `30 min`, `60 min`, `90 min`,
+  `120 min` (and say a plan can be named instead); for a pack call `buy_minutes`, for a plan `choose_plan`; give the
+  link exactly as returned (one hour, never open it), and on **done** send the request. Member: "Ask a team admin
+  to buy minutes." and name the admins.
 - **Minutes:** plan, time left, used in 30 days, auto top-up, in one or two lines.
 - **Top up (admin):** ask the pack (`plans[].top_up_packs`); `top_up` without `confirm` for the price; show
   "{hours} for {price}, charged now to your team's card."; only after **Buy**, `top_up` with `confirm`.

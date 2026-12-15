@@ -29,7 +29,7 @@ answers are the person's own words: never invent them.
 
 1. "What do you need done? One line is fine." → `title` (a short line; tidy it, keep their meaning)
 2. "What's it for, and who will use it?" → `goal`
-3. "How will you know it's done right?" → `done_when`
+3. "What does success, or 11 out of 10, look like for this task?" → `done_when`
 4. "Anything the team should know? What you have today, tools, access. Say skip if not." → `details`
 5. "Any links to files, docs or examples? Say skip if not." → `links` (a list of addresses)
 6. "When do you need it? Say skip if there's no rush." → `due`
@@ -44,7 +44,7 @@ keys or secrets: if access is needed, say the expert will ask for it safely.
 **{title}**
 
 - **Why:** {goal}
-- **Done looks like:** {done_when}
+- **Success (11/10):** {done_when}
 - **Background:** {details}
 - **Links:** {links}
 - **Needed by:** {due}
