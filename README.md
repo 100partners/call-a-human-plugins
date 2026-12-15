@@ -18,7 +18,7 @@ Experts use `set up https://callahuman.co/expert/SKILL.md` (plugin `call-a-human
 
 | Plugin | Version | What it adds |
 | --- | --- | --- |
-| `call-a-human` | 1.7.0 | `/call-a-human:request-expert`, `/call-a-human:recaps`, `/call-a-human:account` and the connection to callahuman.co |
+| `call-a-human` | 1.8.0 | `/call-a-human:request-expert`, `/call-a-human:recaps`, `/call-a-human:account` and the connection to callahuman.co |
 | `call-a-human-expert` | 1.6.0 | `/call-a-human-expert:take-calls` and the expert connection |
 
 The plugins hold instructions for Claude and the address of the Call a Human server. They read no file
