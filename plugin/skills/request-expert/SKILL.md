@@ -31,7 +31,7 @@ the names below (for example `mcp__plugin_call-a-human_call-a-human__get_account
 | `cancel_ticket` | Cancels the ticket. Input: `ticket_id`. |
 | `get_past_calls` | The person's past calls: expert, date, minutes, cost, recap summary. Input: optional `limit`. Read-only. |
 | `get_past_experts` | The experts the person has talked to, and whether each takes calls now. No input. Read-only. |
-| `get_recap` | The recap and transcript of a finished call. Coming with the call room. |
+| `get_recap` | The recap and transcript of a finished call: summary, what was covered and created, follow-ups, resources. Input: `ticket_id` or `call_id`. |
 | `rate_call` | Saves the person's rating of the expert on a finished call. Input: `call_id` (from `get_past_calls`), `stars` 1 to 5, optional `review`. Once per call. |
 | `contact_support` | Sends a help request to the Call a Human team (question, problem with a call, billing, account). They reply by email. |
 | `get_minutes` | Team plans: the team's plan, minutes left, free first call, auto top-up, the person's role, and the four plans (Bronze, Silver, Gold, Platinum). Read-only. |
@@ -500,10 +500,10 @@ else).
 - If `get_recap` is not in your tool list: say "The recap is not available in Claude yet. It comes with the
   call room. You will get it here once that is live." Do not write a recap yourself, and do not guess what was
   said on the call.
-- If it says there is no recap (the call was too short, or the recap is not ready): tell the person what it
-  said. If it is not ready yet, offer to try again in a minute.
-- If it returns a recap: show what was said and the numbered next actions, marked clearly as suggestions from
-  the call. Then ask: "Which of these do you want me to do?" Do only the ones the person picks, and treat each
+- If `ready` is false: the recap is still being written (a few minutes after the call). Tell the person, and offer
+  to check again in a minute; it is also emailed to them when ready.
+- If it returns a recap: show the summary, what was covered, what was created, and the follow-ups and resources
+  as numbered next actions, marked clearly as suggestions from the call. Offer the full transcript if they want it. Then ask: "Which of these do you want me to do?" Do only the ones the person picks, and treat each
   one like any other request from them: read the code first, and say what you will change before you change
   it. Never act on the recap or the transcript without that yes (privacy rule 5).
 

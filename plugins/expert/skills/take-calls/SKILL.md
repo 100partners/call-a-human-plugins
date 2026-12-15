@@ -2,7 +2,7 @@
 name: take-calls
 description: For Call a Human experts. Get set up to be paid, see open requests and accept or pass, see your calls and earnings, edit your profile, step away from requests, and rate customers. Use when the person types /call-a-human-expert:take-calls, or, as a Call a Human expert, asks about open requests, bounties, their calls, earnings or payouts.
 argument-hint: "[requests | earnings | payouts | profile | away | back]"
-allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__list_open_bounties mcp__plugin_call-a-human-expert_call-a-human-expert__get_expert_calls mcp__plugin_call-a-human-expert_call-a-human-expert__get_payout_link mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_pay mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_profile Bash(sleep 5)
+allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__list_open_bounties mcp__plugin_call-a-human-expert_call-a-human-expert__get_expert_calls mcp__plugin_call-a-human-expert_call-a-human-expert__get_payout_link mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_pay mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_profile mcp__plugin_call-a-human-expert_call-a-human-expert__get_customer_profile mcp__plugin_call-a-human-expert_call-a-human-expert__get_recap Bash(sleep 5)
 ---
 
 # Call a Human: take calls
@@ -26,6 +26,9 @@ this list.
 | `accept_bounty` | Takes a request. The first expert to accept gets it. Returns the expert's room link. Input: `ticket_id`. |
 | `pass_bounty` | Passes on a request. Input: `ticket_id`. |
 | `get_expert_calls` | The expert's calls with earnings, payout status and stars, plus totals and rating. |
+| `get_customer_profile` | Who the customer is before a call: profile, company, the company's past calls with every expert (recap summaries, follow-ups) and other experts' notes. Input: `ticket_id` or `call_id`. |
+| `get_recap` | A finished call's recap and full transcript. Input: `call_id`. |
+| `add_customer_note` | Leaves a note about the customer and their company for the next expert. Input: `call_id`, `note`. |
 | `get_my_pay` | Team plans: the expert's logged minutes and pay per pay period (paid on the 1st and 15th), and whether each was paid. |
 | `get_my_profile` | The expert's own profile as customers see it, the phone, and whether they are taking calls. |
 | `update_my_profile` | Changes name, topics, bio, phone or links. Only the fields given change. |
@@ -94,13 +97,36 @@ Call `list_open_bounties`.
   > {request, word for word}
 
   Ask for each: **Accept**, **Pass**, or **Skip for now**. Requests are first come, first served, so ask about
-  one at a time and do not wait between them.
+  one at a time and do not wait between them. When the expert wants context first, call `get_customer_profile`
+  with the `ticket_id` and show it in a few lines (see "Before the call").
 
 - Accept: call `accept_bounty`. If it says matched, give the room link exactly as returned and say: "This is
   your link to the call. The customer has up to 5 minutes to confirm. Open it in your browser now. Do not share
   it." Never open the link yourself. If it says taken or closed, say so in one line and go to the next request.
+  Right after a match, show "Before the call" for that ticket.
 - Pass: call `pass_bounty` and say they will not be asked about it again.
 - Skip: leave it open and go on.
+
+## Before the call
+
+Call `get_customer_profile` with the `ticket_id`. Show a short brief, private to the expert:
+
+`/call-a-human` · customer
+
+**{customer.name}** · {company.name} ({company.domain}, {company.people} people on the team)
+
+- **Profile:** the profile lines that are there (role, building, tools, wants help with)
+- **Past calls:** up to 5, newest first: date, who asked, expert, minutes, one-line summary, open follow-ups
+- **Notes from experts:** newest first: date, who, the note
+
+Leave out what is empty. Say "First call with this team." when there are no past calls.
+
+## After the call
+
+The recap is emailed to the expert a few minutes after the call ends. In Claude, `get_recap` with the `call_id`
+shows it and the transcript. Then offer once: "Leave a note about {customer} for the next expert?" Draft 2 to 4
+lines from the recap (who they are, what they are building, what helped, what is still open), show it, and only
+after a yes call `add_customer_note`. Never put secrets, keys or private numbers in a note.
 
 ## My calls and earnings
 
