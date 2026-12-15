@@ -1,6 +1,6 @@
 ---
-name: request-expert
-description: Get a human expert on a short call about what the person is working on. Use when the person types /call-a-human:request-expert, or asks to talk to a human, a real person or an expert about their work.
+name: call-expert
+description: Get a human expert on a short call about what the person is working on. Use when the person types /call-a-human:call-expert, or asks to talk to a human, a real person or an expert about their work.
 argument-hint: "[what you need help with]"
 allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_first_call_ideas mcp__plugin_call-a-human_call-a-human__get_minutes mcp__plugin_call-a-human_call-a-human__list_team mcp__plugin_call-a-human_call-a-human__get_card_link mcp__plugin_call-a-human_call-a-human__how_it_works mcp__plugin_call-a-human_call-a-human__check_ticket mcp__plugin_call-a-human_call-a-human__get_past_calls mcp__plugin_call-a-human_call-a-human__get_past_experts mcp__plugin_call-a-human_call-a-human__get_recap Bash(sleep 5) Bash(date -u +%FT%TZ)
 ---
@@ -27,7 +27,7 @@ A tool's own description wins over this list.
 `manage_billing`, `list_team`, `invite_teammate`, `remove_teammate`, `rename_team`.
 
 None of them in your tool list: say "Call a Human is not connected. Type `/mcp`, pick `call-a-human`, sign in,
-then run `/call-a-human:request-expert` again." and stop.
+then run `/call-a-human:call-expert` again." and stop.
 
 ## Rules (these win)
 
@@ -70,6 +70,9 @@ Call `get_first_call_ideas`. It reads their company website and writes three req
 - `unreadable`, `unavailable`, an error, or the tool not in your list: go to 2.
 
 ## 2. The request
+
+If what they want is work done for them (build it, set it up, write it) rather than a conversation, offer once:
+"Want the team to do this for you as a task instead?" On yes, follow `/call-a-human:new-task`.
 
 Work out what they need from what they typed and this session. If it is not clear, ask one line: "What do you
 want help with?" On a first run, ask in that same line for the few things an expert needs and the project does

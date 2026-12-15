@@ -1,0 +1,73 @@
+---
+name: new-task
+description: Hand the Call a Human team a task to do for the person's team (async work, not a call), see the team's work, and review finished tasks. Use when the person types /call-a-human:new-task, asks Call a Human to do something for them, or asks about their tasks, the Work board, or a task waiting for review.
+argument-hint: "[what you need done]"
+allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__list_work mcp__plugin_call-a-human_call-a-human__get_task
+---
+
+# Call a Human: new task
+
+A task is work the Call a Human team does for the person's team, away from a call: an expert picks it up,
+logs time as they go (it comes off the team's minutes), and sends it back for review. The person approves it
+or sends it back with what to change.
+
+What the person typed after the command, if anything, is the start of the task, or a question about their work.
+
+## How to talk
+
+The person may be new to this. One short question per message, in plain words. No lists of everything you
+need up front. Never show tool names or JSON.
+
+When `AskUserQuestion` is in your tool list, use it for the yes at the end (step 2). Everything else is a
+typed answer.
+
+## 1. Fill the form, one question at a time
+
+The form has six questions. Ask only what the person has not already said (in what they typed, or earlier in
+this session). Read the project's README or CLAUDE.md first when it helps you ask a sharper question, but the
+answers are the person's own words: never invent them.
+
+1. "What do you need done? One line is fine." → `title` (a short line; tidy it, keep their meaning)
+2. "What's it for, and who will use it?" → `goal`
+3. "How will you know it's done right?" → `done_when`
+4. "Anything the team should know? What you have today, tools, access. Say skip if not." → `details`
+5. "Any links to files, docs or examples? Say skip if not." → `links` (a list of addresses)
+6. "When do you need it? Say skip if there's no rush." → `due`
+
+An answer too thin to act on (under a sentence for 2 or 3): ask one follow-up, once. Never ask for passwords,
+keys or secrets: if access is needed, say the expert will ask for it safely.
+
+## 2. Show it and ask
+
+`/call-a-human` · new task
+
+**{title}**
+
+- **Why:** {goal}
+- **Done looks like:** {done_when}
+- **Background:** {details}
+- **Links:** {links}
+- **Needed by:** {due}
+
+(Leave out a line they skipped.) Then: "The Call a Human team does this and sends it back for your review.
+Time spent comes off your team's minutes."
+
+Picker: header `Task`, question "Send this task to the Call a Human team?", options `Send` ("Send it now"),
+`Change` ("Tell me what to change"), `Stop` ("Send nothing"). Typed: **Send**, **change** or **stop**?
+
+On Send: `create_task` with the fields word for word. Then one line: "Sent. An expert picks it up, and you'll
+get an email when it's ready to review." and the `link` it returned. Nothing after that.
+
+On a refusal about minutes or a plan: say it in one line and offer `/call-a-human:account`.
+
+## Check on work, and review
+
+- "What's going on with my tasks / our work": `list_work`, then a short list grouped by stage. Anything in
+  Review is waiting on them: say so first.
+- A task in Review: `get_task`, show what the expert said in its latest comments and the links, then the
+  picker: header `Review`, question "Approve this work?", options `Approve` ("Mark it completed"),
+  `Send back` ("Tell the expert what to change"). On Send back, ask "What should change?" first.
+  Show the decision and the comment, and on a yes call `review_task`.
+- A comment for the expert: `review_task` with `decision` `comment`, after they see the words.
+
+The whole board is at the `board` link from `list_work`, for anything you can't show here.
