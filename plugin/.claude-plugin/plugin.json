@@ -1,7 +1,7 @@
 {
   "name": "call-a-human",
-  "version": "1.6.0",
-  "description": "Get a human expert on a short call from inside Claude Code. Adds /call-a-human:request-expert and the Call a Human connection, which serves customer tools only.",
+  "version": "1.7.0",
+  "description": "Get a human expert on a short call from inside Claude Code. Adds /call-a-human:request-expert (call a human), /call-a-human:recaps (past calls and recaps), /call-a-human:account (minutes, plan, billing, team) and the Call a Human connection, which serves customer tools only.",
   "author": {
     "name": "Call a Human"
   },

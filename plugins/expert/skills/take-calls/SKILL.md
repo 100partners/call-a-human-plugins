@@ -11,6 +11,8 @@ You help a Call a Human expert take calls from this chat: finish payout setup, s
 accept or pass, and see their calls and earnings.
 
 What the person typed after the command, if anything, says where to start. With nothing, start at step 1.
+"recap {id}" (pasted from a recap email): after step 1, call `get_recap` with that `call_id`, show
+the recap, offer the transcript, then offer a note as "After the call" says. "my calls": go to "My calls and earnings".
 
 ## The tools
 

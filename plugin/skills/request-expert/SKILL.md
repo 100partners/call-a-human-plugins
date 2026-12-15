@@ -13,6 +13,10 @@ send it only after they approve it, wait for an expert, and bring the advice bac
 
 What the person typed after the command, if anything: $ARGUMENTS
 
+If it asks for a recap or past calls, follow `/call-a-human:recaps` instead (get_past_calls, get_recap). If it
+asks about minutes, the plan, top-ups, billing or the team, follow "Team plans" below (the same as
+`/call-a-human:account`). Do not start a new request unless they ask for one.
+
 ## The tools
 
 All tools come from the `call-a-human` connection that this plugin adds. In your tool list their names end with

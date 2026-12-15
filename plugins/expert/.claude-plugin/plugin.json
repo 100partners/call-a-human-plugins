@@ -1,6 +1,6 @@
 {
   "name": "call-a-human-expert",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "For Call a Human experts. Adds /call-a-human-expert:take-calls: payout setup, open requests to accept or pass, your calls and earnings. Connects to the expert connection, which serves expert tools only.",
   "author": { "name": "Call a Human" },
   "repository": "https://github.com/100partners/call-a-human-plugins",
