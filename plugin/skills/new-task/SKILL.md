@@ -1,15 +1,16 @@
 ---
 name: new-task
-description: Hand the Call a Human team a task to do for the person's team (async work, not a call), see the team's work, and review finished tasks. Use when the person types /call-a-human:new-task, asks Call a Human to do something for them, or asks about their tasks, the Work board, or a task waiting for review.
+description: Hand the Call a Human team a task to do for the person's team (async work, not a call), see the team's work and task queue, cancel a queued task, and review finished tasks. Use when the person types /call-a-human:new-task, asks Call a Human to do something for them, or asks about their tasks, their queue, the Work board, or a task waiting for review.
 argument-hint: "[what you need done]"
 allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__list_work mcp__plugin_call-a-human_call-a-human__get_task
 ---
 
 # Call a Human: new task
 
-A task is work the Call a Human team does for the person's team, away from a call: an expert picks it up,
-logs time as they go (it comes off the team's minutes), and sends it back for review. The person approves it
-or sends it back with what to change.
+A task is work the Call a Human team does for the person's team, away from a call: an expert picks it up, works
+on it async and sends it back for review. The person approves it or sends it back with what to change. Tasks are
+unlimited on the plan, one at a time: a task sent while another is open waits in the team's queue and starts as
+soon as the one before it goes to review.
 
 What the person typed after the command, if anything, is the start of the task, or a question about their work.
 
@@ -21,6 +22,12 @@ need up front. Never show tool names or JSON.
 When `AskUserQuestion` is in your tool list, use it for the yes at the end (step 2). Everything else is a
 typed answer.
 
+## 0. Who they are
+
+Call `get_account`. When `profile_missing` is not empty, the expert doing the task would start blind: get the
+basics first, exactly as `/call-a-human:new-call` step 1b says (one message, then the profile card and `Save`),
+then come back here.
+
 ## 1. Fill the form, one question at a time
 
 The form has six questions. Ask only what the person has not already said (in what they typed, or earlier in
@@ -31,7 +38,9 @@ answers are the person's own words: never invent them.
 2. "What's it for, and who will use it?" → `goal`
 3. "What does success, or 11 out of 10, look like for this task?" → `done_when`
 4. "Anything the team should know? What you have today, tools, access. Say skip if not." → `details`
-5. "Any links to files, docs or examples? Say skip if not." → `links` (a list of addresses)
+5. "Any links? A short video walking through it helps most (we recommend Supercut: https://supercut.ai), plus
+   docs, files or examples. Say skip if not." → `links` (a list of addresses). Files can be added on the task's
+   page after it's sent.
 6. "When do you need it? Say skip if there's no rush." → `due`
 
 An answer too thin to act on (under a sentence for 2 or 3): ask one follow-up, once. Never ask for passwords,
@@ -49,21 +58,23 @@ keys or secrets: if access is needed, say the expert will ask for it safely.
 - **Links:** {links}
 - **Needed by:** {due}
 
-(Leave out a line they skipped.) Then: "The Call a Human team does this and sends it back for your review.
-Time spent comes off your team's minutes."
+(Leave out a line they skipped.) Then: "The Call a Human team does this and sends it back for your review. One
+task at a time: if one is open, this waits in your queue."
 
 Picker: header `Task`, question "Send this task to the Call a Human team?", options `Send` ("Send it now"),
 `Change` ("Tell me what to change"), `Stop` ("Send nothing"). Typed: **Send**, **change** or **stop**?
 
-On Send: `create_task` with the fields word for word. Then one line: "Sent. An expert picks it up, and you'll
-get an email when it's ready to review." and the `link` it returned. Nothing after that.
+On Send: `create_task` with the fields word for word. Then one line and the `link` it returned, nothing after:
+- not queued: "Sent. An expert picks it up, and you'll get an email when it's ready to review."
+- queued: "Added to your queue at #{queue_position}. It starts as soon as the task before it goes to review."
 
-On a refusal about minutes or a plan: say it in one line and offer `/call-a-human:account`.
+On a refusal about the plan: say it in one line and offer `/call-a-human:account`.
 
 ## Check on work, and review
 
-- "What's going on with my tasks / our work": `list_work`, then a short list grouped by stage. Anything in
-  Review is waiting on them: say so first.
+- "What's going on with my tasks / our work / my queue": `list_work`, then a short list grouped by stage, with
+  the `queue` last ("Next up: 1. {title}, 2. {title}"). Anything in Review is waiting on them: say so first.
+- Cancel a task: only one nobody has started (queued, or pending). Name it, get a yes, then `cancel_task`.
 - A task in Review: `get_task`, show what the expert said in its latest comments and the links, then the
   picker: header `Review`, question "Approve this work?", options `Approve` ("Mark it completed"),
   `Send back` ("Tell the expert what to change"). On Send back, ask "What should change?" first.
