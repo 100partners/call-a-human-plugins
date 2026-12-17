@@ -83,7 +83,8 @@ yet. Did the page say you're in?" Help from there; a fresh link from `get_signin
 - "You're in. A copy of your signed agreement is in your email."
 - With `bank_link`: "Last thing: add your bank details for payouts through this secure link. It works once." Give it
   as **Add your bank details**. Without it: "We'll send you a secure link for your bank details."
-- Then start `/call-a-human-expert:take-calls` yourself (or tell them to type it).
+- Started from the HQ command `/call-a-human:expert-onboarding`: go back to it (its HQ steps come next). Otherwise
+  start `/call-a-human-expert:take-calls` yourself (or tell them to type it).
 
 ## Rules
 
