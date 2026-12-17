@@ -1,6 +1,6 @@
 {
   "name": "call-a-human-expert",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "description": "For Call a Human experts. /call-a-human-expert:onboard to get set up in Claude, :take-calls for requests, calls and pay, :customers for your pool and open tasks, :profile, and :time-off. Connects to the expert connection, which serves expert tools only.",
   "author": {
     "name": "Call a Human"

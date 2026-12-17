@@ -16,7 +16,7 @@ From the `call-a-human-expert` connection (names end with these):
 
 | Tool | What it does |
 | --- | --- |
-| `get_onboarding` | Status (`not_invited`, `answering`, `ready_to_sign`, `done`), the welcome, the questions in order, answers so far, `still_needed`, the tax form links and `bank_link`. |
+| `get_onboarding` | Status (`not_invited`, `answering`, `ready_to_sign`, `done`), the welcome, the questions in order, answers so far, `still_needed`, the tax form links and `bank_links` (one-time links for the bank numbers). |
 | `save_onboarding_answers` | Saves answers. Only the fields given change. Returns `still_needed`. |
 | `get_signing_link` | Once nothing is still needed: a private two-hour link to sign and attach the tax form. |
 
@@ -28,7 +28,7 @@ If these tools are missing, the person is not signed in: "Type `/mcp`, pick **ca
 Call `get_onboarding`.
 
 - `not_invited`: say its `message` in your own short words and stop.
-- `done`: "You're all set up." Show `bank_link` if there is one (step 5), then start `/call-a-human-expert:take-calls`.
+- `done`: "You're all set up." Show `bank_links` if there are any (step 5), then start `/call-a-human-expert:take-calls`.
 - `ready_to_sign`: go to step 4.
 - `answering`: step 2 the first time in this chat, otherwise step 3.
 
@@ -62,6 +62,9 @@ Notes:
 - **Address:** street, city, state or region, ZIP or postal code, country. For contractor paperwork only.
 - **Time zone:** suggest one from their city (an IANA name like `America/New_York`) and confirm.
 - **Birthday:** YYYY-MM-DD. "So we can celebrate with you."
+- **How you'll be paid:** payouts go out by ACH or wire on the 1st and 15th. Ask for the name on the account, the
+  bank's name, the bank's address, and the country it's in. Outside the U.S., also the SWIFT/BIC code. Say: "Your
+  routing and account numbers go in separately, through secure links at the end, never here in chat."
 
 If `still_needed` comes back with something, ask for just that.
 
@@ -81,8 +84,10 @@ yet. Did the page say you're in?" Help from there; a fresh link from `get_signin
 ## Step 5: finish
 
 - "You're in. A copy of your signed agreement is in your email."
-- With `bank_link`: "Last thing: add your bank details for payouts through this secure link. It works once." Give it
-  as **Add your bank details**. Without it: "We'll send you a secure link for your bank details."
+- With `bank_links`: "Last thing: your bank numbers, through secure links. Each works once: paste just that number
+  and submit." Give each as a markdown link named by its `label` (for example **Routing number**, **Account number**).
+  Outside the U.S., the account number is their IBAN or local account number. Without links: "We'll send you
+  secure links for your routing and account numbers."
 - Started from the HQ command `/call-a-human:expert-onboarding`: go back to it (its HQ steps come next). Otherwise
   start `/call-a-human-expert:take-calls` yourself (or tell them to type it).
 
