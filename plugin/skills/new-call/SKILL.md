@@ -1,6 +1,7 @@
 ---
 name: new-call
 description: Start a call with a Call a Human expert about what the person is working on - strategy, building, getting unblocked with Claude. Use when the person types /call-a-human:new-call, or asks to talk to a human, a real person or an expert about their work.
+user-invocable: false
 argument-hint: "[what you need help with]"
 allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_first_call_ideas mcp__plugin_call-a-human_call-a-human__get_minutes mcp__plugin_call-a-human_call-a-human__list_team mcp__plugin_call-a-human_call-a-human__get_card_link mcp__plugin_call-a-human_call-a-human__how_it_works mcp__plugin_call-a-human_call-a-human__check_ticket mcp__plugin_call-a-human_call-a-human__get_past_calls mcp__plugin_call-a-human_call-a-human__get_past_experts mcp__plugin_call-a-human_call-a-human__get_recap Bash(sleep 5) Bash(date -u +%FT%TZ)
 ---

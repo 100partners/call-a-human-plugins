@@ -1,6 +1,7 @@
 ---
 name: payouts
 description: For Call a Human experts. What you've earned this month so far, your next payout date and amount, and past pay periods. Use when the person types /call-a-human-expert:payouts, or, as an expert, asks about payouts, pay, earnings, when they get paid, or how much they've made.
+user-invocable: false
 allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_pay
 ---
 
@@ -22,4 +23,4 @@ How pay works, in one line when they ask: payouts go out by ACH or wire on the 1
 and the 15th (for the 1st to the 14th). Customer pay counts customers on a paid plan, half the monthly rate per
 period; a customer who only had their free first call isn't paid yet.
 
-Bank details changed? Say: "Message TG in HQ (`/dm`) and you'll get new secure links." Never take bank numbers in chat.
+Bank details changed? Say: "Reply to Camila's email or use `/call-a-human-expert` to call TG, and you'll get new secure links." Never take bank numbers in chat.

@@ -1,6 +1,7 @@
 ---
 name: profile
 description: For Call a Human experts. See and update your expert profile - name, photo, bio, links, phone, topics - as customers see it. Use when the person types /call-a-human-expert:profile, or, as an expert, asks to update their profile, bio, photo or links.
+user-invocable: false
 allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_profile mcp__plugin_call-a-human-expert_call-a-human-expert__update_my_profile
 ---
 

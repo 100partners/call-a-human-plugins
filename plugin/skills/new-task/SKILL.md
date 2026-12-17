@@ -1,6 +1,7 @@
 ---
 name: new-task
 description: Hand the Call a Human team a task to do for the person's team (async work, not a call), see the team's work and task queue, cancel a queued task, and review finished tasks. Use when the person types /call-a-human:new-task, asks Call a Human to do something for them, or asks about their tasks, their queue, the Work board, or a task waiting for review.
+user-invocable: false
 argument-hint: "[what you need done]"
 allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__list_work mcp__plugin_call-a-human_call-a-human__get_task
 ---

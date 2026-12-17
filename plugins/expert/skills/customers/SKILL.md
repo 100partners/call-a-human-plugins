@@ -1,6 +1,7 @@
 ---
 name: customers
 description: For Call a Human experts. See your pool of customers - who is on a paid plan, how many you have - and each customer's open tasks. Use when the person types /call-a-human-expert:customers, or, as an expert, asks about their customers, their pool, or open tasks.
+user-invocable: false
 allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_customers mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_pay mcp__plugin_call-a-human-expert_call-a-human-expert__get_customer_profile
 ---
 

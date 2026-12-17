@@ -1,7 +1,7 @@
 {
   "name": "call-a-human-expert",
-  "version": "1.9.0",
-  "description": "For Call a Human experts. /call-a-human-expert:onboard to get set up in Claude, :take-calls for requests, calls and pay, :customers for your customers and open tasks, :payouts, :call-tg to ask TG for a live call, :profile, and :time-off. Connects to the expert connection, which serves expert tools only.",
+  "version": "1.10.0",
+  "description": "For Call a Human experts. One command, /call-a-human-expert: requests, your dashboard, online or offline, customers, pay, profile, a call with TG.",
   "author": {
     "name": "Call a Human"
   },

@@ -1,7 +1,7 @@
 {
   "name": "call-a-human",
-  "version": "2.1.0",
-  "description": "Call a Human from inside Claude Code: /call-a-human:new-call (get your expert on a call), /call-a-human:new-task (hand the team a task, see your queue, review work), /call-a-human:recaps (past calls and recaps), /call-a-human:account (plan, billing, team) and the Call a Human connection, which serves customer tools only.",
+  "version": "2.2.0",
+  "description": "Call a Human from inside Claude Code. One command, /call-a-human: say what you need (a call, a task, your dashboard, recaps, billing, team) and it does it.",
   "author": {
     "name": "Call a Human"
   },

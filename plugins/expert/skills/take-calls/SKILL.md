@@ -1,6 +1,7 @@
 ---
 name: take-calls
 description: For Call a Human experts. Get set up to be paid, see open requests and accept or pass, see your calls and earnings, edit your profile, step away from requests, and rate customers. Use when the person types /call-a-human-expert:take-calls, or, as a Call a Human expert, asks about open requests, bounties, their calls, earnings or payouts.
+user-invocable: false
 argument-hint: "[requests | pay | earnings | profile | away | back]"
 allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__list_open_bounties mcp__plugin_call-a-human-expert_call-a-human-expert__get_expert_calls mcp__plugin_call-a-human-expert_call-a-human-expert__get_payout_link mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_pay mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_profile mcp__plugin_call-a-human-expert_call-a-human-expert__get_customer_profile mcp__plugin_call-a-human-expert_call-a-human-expert__get_recap Bash(sleep 5)
 ---
