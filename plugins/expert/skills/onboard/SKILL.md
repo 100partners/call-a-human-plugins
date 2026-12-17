@@ -43,7 +43,7 @@ One short message, from `welcome` (never from memory):
 
 ## Step 3: the questions
 
-Go through `questions` step by step (About you, What can you help with?, Where are you based?). Per step:
+Go through `questions` step by step (About you, What you're great at, Where are you based?, How you'll be paid). Per step:
 
 1. Show what is already filled (from `answers`) for a quick yes, and ask only what is missing. A few questions in
    one message, in plain words. Optional: X, website, photo link.
@@ -54,11 +54,18 @@ Notes:
 - **Phone:** with country code. It's for urgent call alerts; customers never see it.
 - **Photo:** a public link to a headshot (their LinkedIn or X photo works). If they don't have one handy, say
   they can upload one on the signing page.
-- **Bio:** offer to draft two or three lines from what they've told you and their LinkedIn, in first person. They
+- **Bio:** after they talk through what they're great at, draft two or three lines from it and their LinkedIn, in first person. They
   approve the words before you save.
-- **Specialties:** show `specialty_groups` as short grouped lists and ask them to pick only the ones they're
-  **9 out of 10 confident** in at their skill level. Anything else goes in `other_specialties`. Save the exact item
-  names.
+- **What you're great at:** don't show the specialty list. Ask them to just talk it through, and say voice is
+  easiest: "Hold your dictation key (Wispr Flow, or the Mic in Claude) and talk for a minute or two: what you're
+  great at, work you've done and the results, the tools you use most, and what you're not great at or don't want
+  to take on." Then:
+  1. Tidy what they said into `strengths` (a short paragraph in their voice, their facts only) and `not_a_fit`
+     (a line or two). Show both for a yes or edits.
+  2. From what they said, pick the matching items from `specialty_groups` yourself, only ones they clearly
+     showed they're **9 out of 10** at. Show your picks as one short line and ask "Anything to add or take
+     off?" Anything that isn't on the list goes in `other_specialties`. Save the exact item names.
+  3. Ask one follow-up only if it's too thin to match them with customers.
 - **Address:** street, city, state or region, ZIP or postal code, country. For contractor paperwork only.
 - **Time zone:** suggest one from their city (an IANA name like `America/New_York`) and confirm.
 - **Birthday:** YYYY-MM-DD. "So we can celebrate with you."
