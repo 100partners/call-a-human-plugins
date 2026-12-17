@@ -73,7 +73,7 @@ Call `get_payout_link`.
 `/call-a-human` · expert
 
 1. **Open requests**: requests you can take now
-2. **My clients, calls and pay**, and rate a customer
+2. **My customers, calls and pay**, and rate a customer
 3. **Payout dashboard**: balance, payouts and Instant Payouts on Stripe
 4. **My profile**: what customers see, and changing it
 5. **Step away / come back**: turn new requests off for a while, or back on
@@ -146,10 +146,10 @@ charge earns nothing, so say so plainly when a call shows 0.
 When there is no payout setup (team experts), the money comes from `get_my_pay` instead. "pay" typed after the
 command means this section.
 
-- `per_client_month` not null (experts paid per client, the usual case): first one line, "**{clients} paying
-  clients** at {per_client_month} a month each. This period: {client_pay_this_period}, paid on {payday}." Then
-  "Take a new client's free first call and they become yours, up to 10." when they have fewer than 10. Calls and
-  minutes are listed for the record only: pay does not depend on them, and covering another expert's client is
+- `per_customer_month` not null (experts paid per customer, the usual case): first one line, "**{customers} paying
+  customers** at {per_customer_month} a month each. This period: {customer_pay_this_period}, paid on {payday}." Then
+  "Take a new customer's free first call and they become yours, up to 10." when they have fewer than 10. Calls and
+  minutes are listed for the record only: pay does not depend on them, and covering another expert's customer is
   part of the role.
 - Otherwise (older per-minute pay): one line per period, newest first: dates, calls, minutes, pay, and "paid" or
   "paid on {payday}".
