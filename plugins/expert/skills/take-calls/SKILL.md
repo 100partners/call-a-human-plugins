@@ -1,7 +1,7 @@
 ---
 name: take-calls
 description: For Call a Human experts. Get set up to be paid, see open requests and accept or pass, see your calls and earnings, edit your profile, step away from requests, and rate customers. Use when the person types /call-a-human-expert:take-calls, or, as a Call a Human expert, asks about open requests, bounties, their calls, earnings or payouts.
-argument-hint: "[requests | earnings | payouts | profile | away | back]"
+argument-hint: "[requests | pay | earnings | profile | away | back]"
 allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__list_open_bounties mcp__plugin_call-a-human-expert_call-a-human-expert__get_expert_calls mcp__plugin_call-a-human-expert_call-a-human-expert__get_payout_link mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_pay mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_profile mcp__plugin_call-a-human-expert_call-a-human-expert__get_customer_profile mcp__plugin_call-a-human-expert_call-a-human-expert__get_recap Bash(sleep 5)
 ---
 
@@ -73,7 +73,7 @@ Call `get_payout_link`.
 `/call-a-human` · expert
 
 1. **Open requests**: requests you can take now
-2. **My calls and earnings**, and rate a customer
+2. **My clients, calls and pay**, and rate a customer
 3. **Payout dashboard**: balance, payouts and Instant Payouts on Stripe
 4. **My profile**: what customers see, and changing it
 5. **Step away / come back**: turn new requests off for a while, or back on
@@ -143,9 +143,18 @@ Call `get_expert_calls`. Show the totals first, money in dollars:
 Then the calls, newest first, one line each: date, customer, minutes, earned, payout status. A declined
 charge earns nothing, so say so plainly when a call shows 0.
 
-When there is no payout setup (team experts), the money comes from `get_my_pay` instead: one line per period,
-newest first: dates, calls, minutes, pay, and "paid" or "paid on {payday}". Leave out the Stripe and held lines
-and the earned column from `get_expert_calls`.
+When there is no payout setup (team experts), the money comes from `get_my_pay` instead. "pay" typed after the
+command means this section.
+
+- `per_client_month` not null (experts paid per client, the usual case): first one line, "**{clients} paying
+  clients** at {per_client_month} a month each. This period: {client_pay_this_period}, paid on {payday}." Then
+  "Take a new client's free first call and they become yours, up to 10." when they have fewer than 10. Calls and
+  minutes are listed for the record only: pay does not depend on them, and covering another expert's client is
+  part of the role.
+- Otherwise (older per-minute pay): one line per period, newest first: dates, calls, minutes, pay, and "paid" or
+  "paid on {payday}".
+
+Leave out the Stripe and held lines and the earned column from `get_expert_calls`.
 
 To rate a customer: after the list, offer "Rate a customer from one of these calls?" Show the stars and the line,
 get a yes, then call `rate_call` with that call's `call_id`. The line goes to the Call a Human team, not the
