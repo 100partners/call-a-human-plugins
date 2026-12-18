@@ -30,4 +30,4 @@ half on the 15th (for the 1st to the 14th) and half on the 1st (for the 15th to 
 A customer who starts, stops or moves partway through a period counts for the days they were yours. A customer
 who only had their free first call isn't paid yet.
 
-Bank details changed? Say: "Reply to Camila's email or use `/call-a-human-expert` to call TG, and you'll get new secure links." Never take bank numbers in chat.
+Bank details changed? Say: "Reply to Camila's email or use `/call-a-human-expert:start` to call TG, and you'll get new secure links." Never take bank numbers in chat.

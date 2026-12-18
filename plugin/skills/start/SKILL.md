@@ -1,13 +1,13 @@
 ---
-name: call-a-human
-description: The one Call a Human command. Get your expert on a call, hand the team a task, open your dashboard, see recaps, and manage your plan, billing and team, all by saying what you need after /call-a-human. Use when the person types /call-a-human, or asks Call a Human for anything.
+name: start
+description: The one Call a Human command. Get your expert on a call, hand the team a task, open your dashboard, see recaps, and manage your plan, billing and team, all by saying what you need after /call-a-human:start. Use when the person types /call-a-human:start or /call-a-human, or asks Call a Human for anything.
 argument-hint: "call · task · dashboard · recaps · billing · team, or just say what you need"
 allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) Bash(echo $HOME)
 ---
 
-# /call-a-human
+# /call-a-human:start
 
-One command for everything. Read what the person typed after `/call-a-human` and do that. They never need another command.
+One command for everything. Read what the person typed after `/call-a-human:start` and do that. They never need another command.
 
 ## With nothing typed: the menu
 

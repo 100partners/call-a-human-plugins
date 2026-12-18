@@ -71,7 +71,7 @@ Picker: header `Task`, question "Send this task to the Call a Human team?", opti
 
 On Send: `create_task` with the fields word for word. Then show it on their dashboard, on their own computer:
 `get_dashboard` with `open_task` = the `task_id` it returned, then save and open the page exactly as the dashboard
-steps of `/call-a-human` say (one `curl`, then `open`). The page opens on the new task. Never give the website
+steps of `/call-a-human:start` say (one `curl`, then `open`). The page opens on the new task. Never give the website
 `link` instead. Then one line, nothing after:
 - not queued: "Sent. It's open on your dashboard. An expert picks it up, and you'll get an email when it's ready to review."
 - queued: "Added to your queue at #{queue_position}, and open on your dashboard. It starts as soon as the task before it goes to review."

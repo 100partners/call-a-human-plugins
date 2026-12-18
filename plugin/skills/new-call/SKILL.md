@@ -202,7 +202,7 @@ Then `get_account` again, and one picker: header `Next`, question "What next?", 
 - `Rate {expert first name}`: ask the stars (1–5) and an optional line, then `rate_call` with the `call_id` from
   `get_past_calls`. Already rated (from the email): say so in one line.
 
-Open dashboard: follow the dashboard steps of `/call-a-human` (`get_dashboard`, save it with one `curl`, open it).
+Open dashboard: follow the dashboard steps of `/call-a-human:start` (`get_dashboard`, save it with one `curl`, open it).
 
 ## The plan
 

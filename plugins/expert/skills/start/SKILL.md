@@ -1,13 +1,13 @@
 ---
-name: call-a-human-expert
-description: The one Call a Human expert command. Open requests, your dashboard of calls and tasks, go online or offline, your customers, pay, profile, and a call with TG, all by saying what you need after /call-a-human-expert. Use when the person types /call-a-human-expert, or, as an expert, asks Call a Human for anything.
+name: start
+description: The one Call a Human expert command. Open requests, your dashboard of calls and tasks, go online or offline, your customers, pay, profile, and a call with TG, all by saying what you need after /call-a-human-expert:start. Use when the person types /call-a-human-expert:start or /call-a-human-expert, or, as an expert, asks Call a Human for anything.
 argument-hint: "requests · dashboard · online · offline · customers · pay · profile · call TG"
 allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__get_dashboard mcp__plugin_call-a-human-expert_call-a-human-expert__set_availability Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) Bash(echo $HOME)
 ---
 
-# /call-a-human-expert
+# /call-a-human-expert:start
 
-One command for everything an expert does. Read what the person typed after `/call-a-human-expert` and do that.
+One command for everything an expert does. Read what the person typed after `/call-a-human-expert:start` and do that.
 
 ## With nothing typed: the menu
 
