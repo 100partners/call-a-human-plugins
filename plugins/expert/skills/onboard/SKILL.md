@@ -16,7 +16,7 @@ From the `call-a-human-expert` connection (names end with these):
 
 | Tool | What it does |
 | --- | --- |
-| `get_onboarding` | Status (`not_invited`, `answering`, `ready_to_sign`, `done`), the welcome, the questions in order, answers so far, `still_needed`, the tax form links and `bank_links` (one-time links for the bank numbers). |
+| `get_onboarding` | Status (`not_invited`, `answering`, `ready_to_sign`, `done`), the welcome, the questions in order, answers so far, `still_needed`, the tax form links, and once done `mercury_invite` (`sent` when Mercury emailed them to add their bank details). |
 | `save_onboarding_answers` | Saves answers. Only the fields given change. Returns `still_needed`. |
 | `get_signing_link` | Once nothing is still needed: a private two-hour link to sign and attach the tax form. |
 
@@ -28,7 +28,7 @@ If these tools are missing, the person is not signed in: "Type `/mcp`, pick **ca
 Call `get_onboarding`.
 
 - `not_invited`: say its `message` in your own short words and stop.
-- `done`: "You're all set up." Show `bank_links` if there are any (step 5), then follow `call-a-human-expert:take-calls` with the Skill tool.
+- `done`: "You're all set up." Give the payout line from step 5, then follow `call-a-human-expert:take-calls` with the Skill tool.
 - `ready_to_sign`: go to step 4.
 - `answering`: step 2 the first time in this chat, otherwise step 3.
 
@@ -73,9 +73,9 @@ Notes:
 - **Tax:** the first question of "How you'll be paid": "Are you a U.S. citizen or U.S. resident for tax
   purposes?" Save `us_tax_person` true or false. It decides their tax form (W-9 or W-8BEN). Not sure? A green card
   holder or someone who lives and pays tax in the U.S. counts as a resident; otherwise no.
-- **How you'll be paid:** payouts go out by ACH or wire on the 1st and 15th. Ask, one at a time, for the name on
-  the account, the bank's name, the bank's address, and the country it's in. Outside the U.S., also the SWIFT/BIC code. Say: "Your
-  routing and account numbers go in separately, through secure links at the end, never here in chat."
+- **How you'll be paid:** payouts go out by ACH or wire on the 1st and 15th. Ask nothing about their bank. Say once:
+  "For your bank details, our parent company, 100 Partners LLC, emails you a Mercury invite when you sign. You add
+  them on Mercury's secure page, never here in chat."
 
 If `still_needed` comes back with something, ask for just that.
 
@@ -95,10 +95,10 @@ yet. Did the page say you're in?" Help from there; a fresh link from `get_signin
 ## Step 5: finish
 
 - "You're in. A copy of your signed agreement is in your email."
-- With `bank_links`: "Last thing: your bank numbers, through secure links. Each works once: paste just that number
-  and submit." Give each as a markdown link named by its `label` (for example **Routing number**, **Account number**).
-  Outside the U.S., the account number is their IBAN or local account number. Without links: "We'll send you
-  secure links for your routing and account numbers."
+- Payouts: say the line from `get_onboarding`'s `message` after "Tell them:", word for word. With `mercury_invite`
+  `sent` it is: "You should see an email in your inbox right now to add your bank details for payouts. It comes from
+  our parent company, 100 Partners LLC, through Mercury, our bank. Fill out the Mercury recipient form and you'll
+  be added as a payout recipient." Add: "Not in your inbox? Check spam, or reply to Camila."
 - Then follow `call-a-human-expert:take-calls` with the Skill tool. If you cannot, tell them to type
   `/call-a-human-expert:start`.
 

@@ -1,6 +1,6 @@
 {
   "name": "call-a-human-expert",
-  "version": "1.15.0",
+  "version": "1.16.0",
   "description": "For Call a Human experts. One command, /call-a-human-expert:start: requests, your dashboard, online or offline, customers, pay, profile, a call with TG.",
   "author": {
     "name": "Call a Human"
