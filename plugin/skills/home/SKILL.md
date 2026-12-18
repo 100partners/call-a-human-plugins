@@ -11,18 +11,26 @@ One command for everything. Read what the person typed after `/call-a-human` and
 
 ## With nothing typed: the menu
 
-Call `get_account` (it checks the connection), then show this and wait:
+Call `get_account` (it checks the connection), then show a card and a picker in one message (TG 2026-12-17: ready
+to click):
 
-`/call-a-human`
+`/call-a-human` · {team, or their first name}
 
-- **call** · get your expert on a live call now
-- **task** · hand the team something to do; see your queue; review finished work
-- **dashboard** · your calls, tasks and team on one page: open any of them, comment, manage your account
-- **recaps** · what was said on past calls
-- **billing** · your plan, invoices and card (opens Stripe)
-- **team** · who is on your team; invite or remove someone
+{One line from `get_account`: "Your free first call is ready." when `team.free_call_available`, "Your plan is
+active." when `team.plan` is set, otherwise "No plan yet."}
 
-Or just say what you need.
+Also here: recaps of past calls · billing and plan · your team. Or just say what you need.
+
+Ask with `AskUserQuestion` (header `Start`, question "What do you want to do?") in the same message, so they can
+click. Its typed row covers everything else. Without `AskUserQuestion`, end the card with the four choices in bold
+and wait.
+
+Options, in this order:
+1. `Start a call` ("Get your expert on a live call now"). When `team.can_request` is false, `Start the plan`
+   ("Unlimited calls and tasks") instead: picked, say `team.call_blocked` word for word.
+2. `Hand over a task` ("The team does it and sends it back for review")
+3. `Open dashboard` ("Calls, tasks and team on one page")
+4. `Recaps` ("What was said on past calls")
 
 ## Routing
 

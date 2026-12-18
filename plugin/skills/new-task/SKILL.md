@@ -3,7 +3,7 @@ name: new-task
 description: Hand the Call a Human team a task to do for the person's team (async work, not a call), see the team's work and task queue, cancel a queued task, and review finished tasks. Use when the person types /call-a-human:new-task, asks Call a Human to do something for them, or asks about their tasks, their queue, the Work board, or a task waiting for review.
 user-invocable: false
 argument-hint: "[what you need done]"
-allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__list_work mcp__plugin_call-a-human_call-a-human__get_task
+allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__list_work mcp__plugin_call-a-human_call-a-human__get_task mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*)
 ---
 
 # Call a Human: new task
@@ -69,9 +69,13 @@ task at a time: if one is open, this waits in your queue."
 Picker: header `Task`, question "Send this task to the Call a Human team?", options `Send` ("Send it now"),
 `Change` ("Tell me what to change"), `Stop` ("Send nothing"). Typed: **Send**, **change** or **stop**?
 
-On Send: `create_task` with the fields word for word. Then one line and the `link` it returned, nothing after:
-- not queued: "Sent. An expert picks it up, and you'll get an email when it's ready to review."
-- queued: "Added to your queue at #{queue_position}. It starts as soon as the task before it goes to review."
+On Send: `create_task` with the fields word for word. Then show it on their dashboard, on their own computer:
+`get_dashboard` with `open_task` = the `task_id` it returned, then save and open the page exactly as the dashboard
+steps of `/call-a-human` say (one `curl`, then `open`). The page opens on the new task. Never give the website
+`link` instead. Then one line, nothing after:
+- not queued: "Sent. It's open on your dashboard. An expert picks it up, and you'll get an email when it's ready to review."
+- queued: "Added to your queue at #{queue_position}, and open on your dashboard. It starts as soon as the task before it goes to review."
+If the page can't be saved or opened, say the line without "open on your dashboard" and go on.
 
 On a refusal about the plan: say it word for word (it has the link to start the plan) and stop.
 

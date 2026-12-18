@@ -11,19 +11,22 @@ One command for everything an expert does. Read what the person typed after `/ca
 
 ## With nothing typed: the menu
 
-Call `get_account` (it checks the connection), then show this and wait:
+Call `get_account` (it checks the connection), then show a card and a picker in one message (TG 2026-12-17: ready
+to click):
 
-`/call-a-human-expert`
+`/call-a-human-expert` · {their first name}
 
-- **requests** · calls and tasks waiting for an expert; accept or pass
-- **dashboard** · your board of calls and tasks, customers and recent calls, opened in your browser
-- **online / offline** · take requests, or step away (travel, a day off)
-- **customers** · your customers and their open tasks
-- **pay** · this month so far and your next payout
-- **profile** · what customers see about you
-- **call TG** · ask TG for a live call
+Also here: your customers · pay · your profile · call TG. Or just say what you need.
 
-Or just say what you need.
+Ask with `AskUserQuestion` (header `Start`, question "What do you want to do?") in the same message, so they can
+click. Its typed row covers everything else. Without `AskUserQuestion`, end the card with the four choices in bold
+and wait.
+
+Options, in this order:
+1. `Requests` ("Calls and tasks waiting for an expert")
+2. `Open dashboard` ("Your board of calls and tasks")
+3. `Online / offline` ("Take requests, or step away for a while")
+4. `Call TG` ("Ask TG for a live call")
 
 ## Routing
 
