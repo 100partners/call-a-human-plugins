@@ -2,7 +2,7 @@
 name: call-a-human
 description: The one Call a Human command. Get your expert on a call, hand the team a task, open your dashboard, see recaps, and manage your plan, billing and team, all by saying what you need after /call-a-human. Use when the person types /call-a-human, or asks Call a Human for anything.
 argument-hint: "call · task · dashboard · recaps · billing · team, or just say what you need"
-allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(mkdir -p ~/.call-a-human) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) Bash(echo $HOME)
+allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) Bash(echo $HOME)
 ---
 
 # /call-a-human
@@ -41,7 +41,7 @@ If it could be two of these, ask one short question.
 ## Dashboard
 
 1. Call `get_dashboard`.
-2. Run `echo $HOME`, then `mkdir -p ~/.call-a-human`, then write the answer's `html`, exactly as given, to `<HOME>/.call-a-human/<file_name>` with the Write tool.
+2. Save it with one command: `mkdir -p ~/.call-a-human && curl -fsS -o ~/.call-a-human/<file_name> '<download_url>'`. The link works once, for 10 minutes. Never retype the page yourself. Only if curl fails or is not allowed: call `get_dashboard` again with `inline` true, run `echo $HOME`, and write its `html`, exactly as given, to `<HOME>/.call-a-human/<file_name>` with the Write tool.
 3. Open it: `open ~/.call-a-human/<file_name>` on a Mac (`xdg-open` on Linux).
 4. Say the answer's `summary` in one line and the file path. Offer one next step (a call, a task, a review waiting).
 

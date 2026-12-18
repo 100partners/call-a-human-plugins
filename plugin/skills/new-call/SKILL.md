@@ -3,7 +3,7 @@ name: new-call
 description: Start a call with a Call a Human expert about what the person is working on - strategy, building, getting unblocked with Claude. Use when the person types /call-a-human:new-call, or asks to talk to a human, a real person or an expert about their work.
 user-invocable: false
 argument-hint: "[what you need help with]"
-allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_first_call_ideas mcp__plugin_call-a-human_call-a-human__get_minutes mcp__plugin_call-a-human_call-a-human__list_team mcp__plugin_call-a-human_call-a-human__get_card_link mcp__plugin_call-a-human_call-a-human__how_it_works mcp__plugin_call-a-human_call-a-human__check_ticket mcp__plugin_call-a-human_call-a-human__get_past_calls mcp__plugin_call-a-human_call-a-human__get_past_experts mcp__plugin_call-a-human_call-a-human__get_recap Bash(sleep 5) Bash(date -u +%FT%TZ)
+allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_first_call_ideas mcp__plugin_call-a-human_call-a-human__get_minutes mcp__plugin_call-a-human_call-a-human__list_team mcp__plugin_call-a-human_call-a-human__get_card_link mcp__plugin_call-a-human_call-a-human__how_it_works mcp__plugin_call-a-human_call-a-human__check_ticket mcp__plugin_call-a-human_call-a-human__get_past_calls mcp__plugin_call-a-human_call-a-human__get_past_experts mcp__plugin_call-a-human_call-a-human__get_recap mcp__plugin_call-a-human_call-a-human__wait_for_expert mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(sleep 5) Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*)
 ---
 # Call a Human
 
@@ -23,9 +23,9 @@ From the `call-a-human` connection (names end with these, e.g. `mcp__plugin_call
 A tool's own description wins over this list.
 
 `get_account`, `get_first_call_ideas` (optional `website`), `how_it_works`, `save_profile` (`display_name`, `profile`), `create_ticket` (`request`, optional
-`expert_id`), `check_ticket`, `accept_match`, `keep_searching`, `cancel_ticket` (each `ticket_id`),
+`expert_id`), `wait_for_expert` (`ticket_id`, optional `wait_seconds`), `check_ticket`, `accept_match`, `keep_searching`, `cancel_ticket` (each `ticket_id`),
 `get_past_calls`, `get_past_experts`, `get_recap`, `rate_call` (`call_id`, `stars`, optional `review`),
-`contact_support`, `get_card_link`; the plan: `get_minutes`, `choose_plan`, `manage_billing`, `list_team`,
+`contact_support`, `get_card_link`, `get_dashboard`; the plan: `get_minutes`, `choose_plan`, `manage_billing`, `list_team`,
 `invite_teammate`, `remove_teammate`, `rename_team`.
 
 None of them in your tool list: say "Call a Human is not connected. Type `/mcp`, pick `call-a-human`, sign in,
@@ -51,6 +51,8 @@ closed picker is not a yes.
 Call `get_account` and `how_it_works` together.
 
 - `billing` `team_minutes` and `team` null: say `team_note` in one line and stop.
+- `team.can_request` false: say `team.call_blocked` word for word (it has the link to start the plan) and stop.
+  Ask nothing about the call first: no profile, no request, no ideas.
 - `billing` `per_call` and no card on file: give `get_card_link`'s link as **Save a card** ("Nothing is charged
   now."), ask them to say **done**, then go on.
 - `profile_missing` not empty: go to 1b first, then on.
@@ -131,8 +133,8 @@ say it goes to them only and stays open up to 24 hours.
 
 `create_ticket` refuses:
 - an open ticket: show its request from `check_ticket` and ask keep waiting or cancel.
-- free call used and no plan: see "The plan" (admin) or name the admins from `list_team` (member). After the plan
-  starts, send the same approved text again without asking.
+- free call used and no plan: say its message word for word (it has the link to start the plan) and stop. After
+  the plan starts, send the same approved text again without asking.
 - a card is needed: its link as **Save a card**, then send again on **done**.
 
 ## 3. Wait
@@ -141,17 +143,28 @@ One line: "Looking for an expert. Usually 2–3 minutes. Say cancel to stop." Wh
 `your_expert`, say instead: "Sent to {your_expert} first. If they can't take it within a minute, the whole team
 sees it. Say cancel to stop."
 
-Then loop quietly: `sleep 5 && date -u +%FT%TZ`, then `check_ticket`. Say nothing between checks except:
+Then call `wait_for_expert` with the `ticket_id`, again and again. It waits on the server and comes back the moment
+something changes, so never sleep between calls. Say nothing between calls except:
 - `owner_alerted` just turned true: "Still looking. The Call a Human team has been told."
 - `booking_link` just appeared: "No one free yet. [Book a time]({booking_link}) or keep waiting."
-- `matched`: go to 4 at once.
+- `matched`: go to 4 at once, in the same message.
 - `unfilled` or `cancelled`: say so in one line and stop.
 - 10 minutes: ask keep waiting or cancel.
 "cancel" at any time: `cancel_ticket`.
 
 ## 4. Expert
 
-Write the card and the picker in the same message, no other step between (the expert is held until `answer_by`):
+**Their own expert** (the matched `name` is `your_expert` from `get_minutes`): they asked for this person, so
+there is nothing to choose. `accept_match` at once, then the card and the link in one message:
+
+`/call-a-human` · expert
+
+**{name}** · {topics} · {mini_profile, one line} {[LinkedIn]({linkedin_url})}
+
+**[Join the call]({room_link})** · I'll stay here and bring you the recap when you hang up.
+
+**Anyone else:** the card and the picker in the same message, no other step between (the expert is held until
+`answer_by`):
 
 `/call-a-human` · expert
 
@@ -161,16 +174,19 @@ Picker header `Expert`, question "Take the call with {name}? Held for about {min
 options `Join call` ("Opens the call in your browser"), `Keep searching` (only when `keep_searching_available`),
 `Cancel`. Typed: **Join call**, **keep searching** or **cancel**?
 
-- Join call: `check_ticket` once. Same expert and `answer_by`: `accept_match`, then one line:
-  "[Join the call]({room_link}) · come back here after and I'll pull the recap." Hold ran out: say so in one
-  line and go back to 3 (or show the new expert).
+- Join call: `check_ticket` once. Same expert and `answer_by`: `accept_match`, then one line: "**[Join the call]({room_link})** ·
+  I'll stay here and bring you the recap when you hang up." Hold ran out: say so in one line and go back to 3 (or
+  show the new expert).
 - Keep searching: `keep_searching`, back to 3. Cancel: `cancel_ticket`.
 - `accept_match` says the card could not be held: its link as **Fix your card**; on **done**, check and accept again.
 
+Then keep calling `wait_for_expert` quietly while the call is on (`in_call`). When it comes back `done`, go to 5 at
+once. If the person writes in the meantime, answer them, then go back to waiting.
+
 ## 5. After the call
 
-When they come back: `check_ticket`; `in_call` means not over yet. When `done`, `get_recap` with the ticket id.
-Not ready: "The recap is being written. It is emailed to you too. Check again in a minute?"
+The call is over (`done`). `get_recap` with the ticket id. Not ready yet: `sleep 5` and try again, up to 2 minutes,
+then say "The recap is being written. It's emailed to you too. Ask me for it anytime." and go on with the rest of 5.
 
 `/call-a-human` · recap
 
@@ -178,10 +194,15 @@ Not ready: "The recap is being written. It is emailed to you too. Check again in
 
 1. {follow-ups for the person, then resources, numbered}
 
-Then one picker: header `Next`, question "Want me to do any of these, or rate {expert first name}?", options
-`Do 1` (or the most useful step), `Rate 5 stars`, `Rate lower`, `Done`. Do only what they pick: read first, say
-what you will change before you change it. A rating: `rate_call` with the `call_id` from `get_past_calls`; for a
-lower rating ask the stars and an optional line first. Already rated (from the email): say so in one line.
+Then `get_account` again, and one picker: header `Next`, question "What next?", options:
+- `Do 1` (or the most useful step): do only that. Read first, say what you will change before you change it.
+- `Open dashboard` ("Your calls, tasks and team on one page"), always on their first call; otherwise when there is room.
+- `Start the plan` ("Unlimited calls and tasks"), only when `team.can_request` is now false: give the link from
+  `team.call_blocked`.
+- `Rate {expert first name}`: ask the stars (1–5) and an optional line, then `rate_call` with the `call_id` from
+  `get_past_calls`. Already rated (from the email): say so in one line.
+
+Open dashboard: follow the dashboard steps of `/call-a-human` (`get_dashboard`, save it with one `curl`, open it).
 
 ## The plan
 

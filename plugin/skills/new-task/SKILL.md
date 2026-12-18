@@ -25,7 +25,11 @@ typed answer.
 
 ## 0. Who they are
 
-Call `get_account`. When `profile_missing` is not empty, the expert doing the task would start blind: get the
+Call `get_account`. First, before any question: when `team.can_start_task` is false, say `team.task_blocked`
+word for word (it has the link to start the plan, or offers the free call) and stop. Ask nothing about the task.
+A status question ("what's going on with my tasks") is fine without a plan: go to "Check on work".
+
+When `profile_missing` is not empty, the expert doing the task would start blind: get the
 basics first, exactly as `/call-a-human:new-call` step 1b says (one message, then the profile card and `Save`),
 then come back here.
 
@@ -69,7 +73,7 @@ On Send: `create_task` with the fields word for word. Then one line and the `lin
 - not queued: "Sent. An expert picks it up, and you'll get an email when it's ready to review."
 - queued: "Added to your queue at #{queue_position}. It starts as soon as the task before it goes to review."
 
-On a refusal about the plan: say it in one line and offer `/call-a-human:account`.
+On a refusal about the plan: say it word for word (it has the link to start the plan) and stop.
 
 ## Check on work, and review
 
