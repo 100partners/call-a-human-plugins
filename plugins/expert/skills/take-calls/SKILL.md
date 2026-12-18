@@ -32,7 +32,7 @@ this list.
 | `get_customer_profile` | Who the customer is before a call: profile, company, the company's past calls with every expert (recap summaries, follow-ups) and other experts' notes. Input: `ticket_id` or `call_id`. |
 | `get_recap` | A finished call's recap and full transcript. Input: `call_id`. |
 | `add_customer_note` | Leaves a note about the customer and their company for the next expert. Input: `call_id`, `note`. |
-| `get_my_pay` | Team plans: the expert's flat pay per paying customer, the next payout (the 1st and the 15th) and past payouts. |
+| `get_my_pay` | Team plans: the expert's flat pay, per paying customer they manage, prorated by day; the next payout (the 1st and the 15th) and past periods. |
 | `get_my_profile` | The expert's own profile as customers see it, the phone, and whether they are taking calls. |
 | `update_my_profile` | Changes name, topics, bio, phone or links. Only the fields given change. |
 | `set_availability` | `taking_calls` false steps away (for `away_hours`, or until switched back); true comes back. |
@@ -147,12 +147,10 @@ charge earns nothing, so say so plainly when a call shows 0.
 When there is no payout setup (team experts), the money comes from `get_my_pay` instead. "pay" typed after the
 command means this section.
 
-- `per_customer_month` not null (experts paid per customer, the usual case): first one line, "**{customers} paying
-  customers** at {per_customer_month} a month each. Next payout: {next_payout.amount} on {next_payout.date}." Then
-  "Take a new customer's free first call and they become yours, up to 10." when they have fewer than 10. Pay is a
-  flat fee: never talk about calls, minutes or hours as pay, and covering another expert's customer is part of the
-  role.
-- Past payouts, when asked: one line per entry in `periods`, newest first: dates, amount, paid on.
+- One line, "**{customers count} paying customers** at {per_customer_month} a month each. Next payout
+  {next_payout.amount} on {next_payout.date}." Then "Take a new customer's free first call and they become yours, up
+  to 10." when they have fewer than 10. Pay is flat per customer (TG 2026-12-17): never show hours, minutes or a
+  per-minute rate. For the per-customer breakdown, follow `call-a-human-expert:payouts`.
 
 Leave out the Stripe and held lines and the earned column from `get_expert_calls`.
 

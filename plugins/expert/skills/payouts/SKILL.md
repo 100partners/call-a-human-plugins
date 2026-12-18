@@ -1,26 +1,33 @@
 ---
 name: payouts
-description: For Call a Human experts. What you've earned this month so far, your next payout date and amount, and past pay periods. Use when the person types /call-a-human-expert:payouts, or, as an expert, asks about payouts, pay, earnings, when they get paid, or how much they've made.
+description: For Call a Human experts. Your pay per customer you manage, your next payout date and amount, this month, and past pay periods. Use when the person types /call-a-human-expert:payouts, or, as an expert, asks about payouts, pay, earnings, when they get paid, or how much they've made.
 user-invocable: false
 allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_pay
 ---
 
 # Call a Human: payouts
 
-Call `get_my_pay` (from the `call-a-human-expert` connection). Show it short, money in dollars:
+Call `get_my_pay` (from the `call-a-human-expert` connection). Show it short, money in dollars, never hours,
+minutes or calls (TG 2026-12-17: pay is flat, per customer):
 
 `/call-a-human-expert` · payouts
 
-- **This month so far:** {month_to_date}
-- **Next payout:** {next_payout.date as a plain date, e.g. Jan 1} · {next_payout.amount}
-- **Customers on a paid plan:** {customers} × {per_customer_month} a month
+**{per_customer_month} a month for each paying customer you manage**
 
-Then, when they ask for more, the last few `periods`: dates, amount paid and the day it was paid.
+One line per customer in `customers`: **{name}** · {this_period} this period (add "for {days_this_period} days"
+when it's less than the whole period; add "no longer on a plan" when `paying_now` is false). No customers yet:
+"No paying customers yet. Each one adds {per_customer_month} a month."
 
-Pay is a flat monthly amount per paying customer. Never talk about calls, minutes or hours as pay.
+- **Next payout:** {next_payout.date as a plain date, e.g. Jan 1} · {next_payout.amount} (when `final` is false
+  add "if nothing changes before {current_period.end as a plain date}")
+- **This month:** {this_month}
+- **Not paid yet from earlier:** {unpaid_earlier} (only when it isn't null; say TG has been told)
 
-How pay works, in one line when they ask: payouts go out by ACH or wire on the 1st (for the 15th to month end)
-and the 15th (for the 1st to the 14th). Customer pay counts customers on a paid plan, half the monthly rate per
-period; a customer who only had their free first call isn't paid yet.
+Then, when they ask for more, the last few `periods`: dates, customers, pay, paid or not.
+
+How pay works, in one line when they ask: each paying customer you manage is {per_customer_month} a month, paid
+half on the 15th (for the 1st to the 14th) and half on the 1st (for the 15th to the month's end), by ACH or wire.
+A customer who starts, stops or moves partway through a period counts for the days they were yours. A customer
+who only had their free first call isn't paid yet.
 
 Bank details changed? Say: "Reply to Camila's email or use `/call-a-human-expert` to call TG, and you'll get new secure links." Never take bank numbers in chat.
