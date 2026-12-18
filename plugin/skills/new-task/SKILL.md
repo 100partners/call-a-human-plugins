@@ -46,7 +46,7 @@ answers are the person's own words: never invent them.
 5. "Any links? A short video walking through it helps most (we recommend Supercut: https://supercut.ai), plus
    docs, files or examples. Say skip if not." → `links` (a list of addresses). Files can be added on the task's
    page after it's sent.
-6. "When do you need it? Say skip if there's no rush." → `due`
+6. "When do you need it? Say skip if there's no rush." → `due` (send a date as YYYY-MM-DD when they give one, e.g. "Friday" → that Friday's date: the board flags the task once it's past due)
 
 An answer too thin to act on (under a sentence for 2 or 3): ask one follow-up, once. Never ask for passwords,
 keys or secrets: if access is needed, say the expert will ask for it safely.

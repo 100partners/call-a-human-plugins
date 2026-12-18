@@ -12,12 +12,12 @@ Call `get_my_pay` (from the `call-a-human-expert` connection). Show it short, mo
 `/call-a-human-expert` · payouts
 
 - **This month so far:** {month_to_date}
-- **Next payout:** {next_payout.date as a plain date, e.g. Jan 1} · {next_payout.amount_so_far} so far (this pay
-  period runs {current_period.start} to {current_period.end}, so it can still grow)
+- **Next payout:** {next_payout.date as a plain date, e.g. Jan 1} · {next_payout.amount}
 - **Customers on a paid plan:** {customers} × {per_customer_month} a month
-- **Not paid yet from earlier:** {unpaid_earlier} (only when it isn't null; say TG has been told)
 
-Then, when they ask for more, the last few `periods`: dates, calls, minutes, pay, paid or not.
+Then, when they ask for more, the last few `periods`: dates, amount paid and the day it was paid.
+
+Pay is a flat monthly amount per paying customer. Never talk about calls, minutes or hours as pay.
 
 How pay works, in one line when they ask: payouts go out by ACH or wire on the 1st (for the 15th to month end)
 and the 15th (for the 1st to the 14th). Customer pay counts customers on a paid plan, half the monthly rate per
