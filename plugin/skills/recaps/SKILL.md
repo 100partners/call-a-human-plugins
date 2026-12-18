@@ -1,6 +1,6 @@
 ---
 name: recaps
-description: See past Call a Human calls, their recaps and full transcripts. Use when the person types /call-a-human:recaps, or asks for a call recap, a transcript, what was said on a call, or their past calls.
+description: See past Call a Human calls, their recaps and full transcripts. Use when the person asks for a call recap, a transcript, what was said on a call, or their past calls.
 user-invocable: false
 argument-hint: "[call id, or which call]"
 allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_past_calls mcp__plugin_call-a-human_call-a-human__get_recap

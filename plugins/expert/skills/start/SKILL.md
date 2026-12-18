@@ -34,6 +34,7 @@ Match the request and follow that skill's instructions with the Skill tool, pass
 
 | They want | Use |
 | --- | --- |
+| `recap <call id>`, a recap, a transcript | `call-a-human-expert:take-calls`, passing `recap <call id>`: it opens that recap and transcript with `get_recap` |
 | requests, bounties, accept, pass, their calls | `call-a-human-expert:take-calls` |
 | offline, away, traveling, day off, back, online | `call-a-human-expert:time-off` |
 | their customers, a customer's open tasks | `call-a-human-expert:customers` |
@@ -50,7 +51,7 @@ Match the request and follow that skill's instructions with the Skill tool, pass
 3. Open it: `open ~/.call-a-human/<file_name>` on a Mac (`xdg-open` on Linux).
 4. Say the `summary` in one line and the file path. Point out anything in Review or waiting on them.
 
-The page pulls the latest when it opens and on Sync, and comments saved there sync back, for 24 hours. It holds customer work and your own sync key: keep it on this machine; never publish, upload or share it.
+The page pulls the latest when it opens and on Sync, and comments saved there sync back, for 4 hours. It holds customer work and your own sync key: keep it on this machine; never publish, upload or share it.
 
 ## If the connection is not signed in
 

@@ -8,12 +8,12 @@
     {
       "name": "call-a-human",
       "source": "./plugin",
-      "description": "Get a human expert on a short call from inside Claude Code."
+      "description": "Calls and tasks with your own Call a Human expert, from inside Claude Code."
     },
     {
       "name": "call-a-human-expert",
       "source": "./plugins/expert",
-      "description": "For Call a Human experts: payouts, open requests, your calls and earnings."
+      "description": "For Call a Human experts: requests, your customers and your dashboard."
     }
   ]
 }

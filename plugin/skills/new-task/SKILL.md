@@ -1,9 +1,9 @@
 ---
 name: new-task
-description: Hand the Call a Human team a task to do for the person's team (async work, not a call), see the team's work and task queue, cancel a queued task, and review finished tasks. Use when the person types /call-a-human:new-task, asks Call a Human to do something for them, or asks about their tasks, their queue, the Work board, or a task waiting for review.
+description: Hand the Call a Human team a task to do for the person's team (async work, not a call), see the team's work and task queue, cancel a queued task, and review finished tasks. Use when the person asks Call a Human to do something for them, or asks about their tasks, their queue, the Work board, or a task waiting for review.
 user-invocable: false
 argument-hint: "[what you need done]"
-allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__list_work mcp__plugin_call-a-human_call-a-human__get_task mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*)
+allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__list_work mcp__plugin_call-a-human_call-a-human__get_task mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) Bash(echo $HOME)
 ---
 
 # Call a Human: new task
@@ -30,7 +30,7 @@ word for word (it has the link to start the plan, or offers the free call) and s
 A status question ("what's going on with my tasks") is fine without a plan: go to "Check on work".
 
 When `profile_missing` is not empty, the expert doing the task would start blind: get the
-basics first, exactly as `/call-a-human:new-call` step 1b says (one message, then the profile card and `Save`),
+basics first, exactly as `call-a-human:new-call` step 1b says (one message, then the profile card and `Save`),
 then come back here.
 
 ## 1. Fill the form, one question at a time

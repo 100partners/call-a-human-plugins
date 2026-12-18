@@ -40,7 +40,7 @@ Match the request to one of these and follow that skill's instructions with the 
 | --- | --- |
 | a call, to talk to someone, help now | `call-a-human:new-call` |
 | a task done, their queue, a task to review | `call-a-human:new-task` |
-| past calls, a recap, a transcript | `call-a-human:recaps` |
+| past calls, a recap, a transcript, `recap <call id>` | `call-a-human:recaps` (pass the call id: it opens that recap and transcript) |
 | plan, billing, card, invoices, cancel, team, teammates | `call-a-human:account` |
 | their dashboard, board, "what's going on" | the dashboard steps below |
 
@@ -53,7 +53,7 @@ If it could be two of these, ask one short question.
 3. Open it: `open ~/.call-a-human/<file_name>` on a Mac (`xdg-open` on Linux).
 4. Say the answer's `summary` in one line and the file path. Offer one next step (a call, a task, a review waiting).
 
-The page pulls the latest from Call a Human when it opens and on Sync, and comments saved there sync back, for 24 hours. After that, make a fresh one. It carries the person's own sync key: never publish, upload or share the file.
+The page pulls the latest from Call a Human when it opens and on Sync, and comments saved there sync back, for 4 hours. After that, make a fresh one. It carries the person's own sync key: never publish, upload or share the file.
 
 ## If the connection is not signed in
 

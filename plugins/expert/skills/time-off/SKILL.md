@@ -1,6 +1,6 @@
 ---
 name: time-off
-description: For Call a Human experts. Take time off or step away while traveling, so your customers' calls and tasks go to another expert, and come back. Use when the person types /call-a-human-expert:time-off, or, as an expert, says they're traveling, taking a day off, on vacation, or back.
+description: For Call a Human experts. Take time off or step away while traveling, so your customers' calls and tasks go to another expert, and come back. Use when an expert says they're traveling, taking a day off, on vacation, or back.
 user-invocable: false
 allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__set_availability mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_profile mcp__plugin_call-a-human-expert_call-a-human-expert__contact_support
 ---

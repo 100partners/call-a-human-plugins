@@ -1,9 +1,9 @@
 ---
 name: new-call
-description: Start a call with a Call a Human expert about what the person is working on - strategy, building, getting unblocked with Claude. Use when the person types /call-a-human:new-call, or asks to talk to a human, a real person or an expert about their work.
+description: Start a call with a Call a Human expert about what the person is working on - strategy, building, getting unblocked with Claude. Use when the person asks to talk to a human, a real person or an expert about their work.
 user-invocable: false
 argument-hint: "[what you need help with]"
-allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_first_call_ideas mcp__plugin_call-a-human_call-a-human__get_minutes mcp__plugin_call-a-human_call-a-human__list_team mcp__plugin_call-a-human_call-a-human__get_card_link mcp__plugin_call-a-human_call-a-human__how_it_works mcp__plugin_call-a-human_call-a-human__check_ticket mcp__plugin_call-a-human_call-a-human__get_past_calls mcp__plugin_call-a-human_call-a-human__get_past_experts mcp__plugin_call-a-human_call-a-human__get_recap mcp__plugin_call-a-human_call-a-human__wait_for_expert mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(sleep 5) Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*)
+allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_first_call_ideas mcp__plugin_call-a-human_call-a-human__get_minutes mcp__plugin_call-a-human_call-a-human__list_team mcp__plugin_call-a-human_call-a-human__how_it_works mcp__plugin_call-a-human_call-a-human__check_ticket mcp__plugin_call-a-human_call-a-human__get_past_calls mcp__plugin_call-a-human_call-a-human__get_past_experts mcp__plugin_call-a-human_call-a-human__get_recap mcp__plugin_call-a-human_call-a-human__wait_for_expert mcp__plugin_call-a-human_call-a-human__accept_match mcp__plugin_call-a-human_call-a-human__keep_searching mcp__plugin_call-a-human_call-a-human__cancel_ticket mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(sleep 5) Bash(echo $HOME) Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*)
 ---
 # Call a Human
 
@@ -13,8 +13,8 @@ ask for.
 
 What the person typed after the command, if anything: $ARGUMENTS
 
-A recap or past calls: follow `/call-a-human:recaps` (`get_past_calls`, `get_recap`). The plan, billing or the
-team: follow "The plan" below. Work they want done for them: follow `/call-a-human:new-task`. Do not start a
+A recap or past calls: follow `call-a-human:recaps` (`get_past_calls`, `get_recap`). The plan, billing or the
+team: follow "The plan" below. Work they want done for them: follow `call-a-human:new-task`. Do not start a
 request unless they want one.
 
 ## Tools
@@ -25,11 +25,11 @@ A tool's own description wins over this list.
 `get_account`, `get_first_call_ideas` (optional `website`), `how_it_works`, `save_profile` (`display_name`, `profile`), `create_ticket` (`request`, optional
 `expert_id`), `wait_for_expert` (`ticket_id`, optional `wait_seconds`), `check_ticket`, `accept_match`, `keep_searching`, `cancel_ticket` (each `ticket_id`),
 `get_past_calls`, `get_past_experts`, `get_recap`, `rate_call` (`call_id`, `stars`, optional `review`),
-`contact_support`, `get_card_link`, `get_dashboard`; the plan: `get_minutes`, `choose_plan`, `manage_billing`, `list_team`,
+`contact_support`, `get_dashboard`; the plan: `get_minutes`, `choose_plan`, `manage_billing`, `list_team`,
 `invite_teammate`, `remove_teammate`, `rename_team`.
 
 None of them in your tool list: say "Call a Human is not connected. Type `/mcp`, pick `call-a-human`, sign in,
-then run `/call-a-human:new-call` again." and stop.
+then run `/call-a-human:start` again." and stop.
 
 ## Rules (these win)
 
@@ -53,8 +53,6 @@ Call `get_account` and `how_it_works` together.
 - `billing` `team_minutes` and `team` null: say `team_note` in one line and stop.
 - `team.can_request` false: say `team.call_blocked` word for word (it has the link to start the plan) and stop.
   Ask nothing about the call first: no profile, no request, no ideas.
-- `billing` `per_call` and no card on file: give `get_card_link`'s link as **Save a card** ("Nothing is charged
-  now."), ask them to say **done**, then go on.
 - `profile_missing` not empty: go to 1b first, then on.
 - Otherwise: first run (`profile_confirmed` false) and nothing typed after the command: go to 2a. Else go to 2.
 
@@ -107,7 +105,7 @@ Call `get_first_call_ideas`. It reads their company website and writes three req
 ## 2. The request
 
 If what they want is work done for them (build it, set it up, write it) rather than a conversation, offer once:
-"Want the team to do this for you as a task instead?" On yes, follow `/call-a-human:new-task`.
+"Want the team to do this for you as a task instead?" On yes, follow `call-a-human:new-task`.
 
 Work out what they need from what they typed and this session. If it is not clear, ask one line: "What do you
 want help with?" The basics (name, role, company, goals, tech stack) come from 1b, never here.
@@ -120,8 +118,7 @@ what a good call ends with. Under 100 words. End it with a line built from the p
 
 > {the request, word for word}
 
-{One line: "Included in your plan." or "Your team's free first call." from `get_minutes`; under per-call billing
-`price.line`.} The call is recorded and transcribed. One call at a time.
+{One line: "Included in your plan." or "Your team's free first call." from `get_minutes`.} The call is recorded and transcribed. One call at a time.
 
 Picker header `Request`, question "Send this to the experts?", options `Send` ("Start looking for an expert"),
 `Change` ("Tell me what to change"), `Stop` ("Send nothing"). Typed: **Send**, **change** or **stop**?
@@ -135,7 +132,6 @@ say it goes to them only and stays open up to 24 hours.
 - an open ticket: show its request from `check_ticket` and ask keep waiting or cancel.
 - free call used and no plan: say its message word for word (it has the link to start the plan) and stop. After
   the plan starts, send the same approved text again without asking.
-- a card is needed: its link as **Save a card**, then send again on **done**.
 
 ## 3. Wait
 
@@ -178,7 +174,6 @@ options `Join call` ("Opens the call in your browser"), `Keep searching` (only w
   I'll stay here and bring you the recap when you hang up." Hold ran out: say so in one line and go back to 3 (or
   show the new expert).
 - Keep searching: `keep_searching`, back to 3. Cancel: `cancel_ticket`.
-- `accept_match` says the card could not be held: its link as **Fix your card**; on **done**, check and accept again.
 
 Then keep calling `wait_for_expert` quietly while the call is on (`in_call`). When it comes back `done`, go to 5 at
 once. If the person writes in the meantime, answer them, then go back to waiting.
@@ -202,7 +197,7 @@ Then `get_account` again, and one picker: header `Next`, question "What next?", 
 - `Rate {expert first name}`: ask the stars (1–5) and an optional line, then `rate_call` with the `call_id` from
   `get_past_calls`. Already rated (from the email): say so in one line.
 
-Open dashboard: follow the dashboard steps of `/call-a-human:start` (`get_dashboard`, save it with one `curl`, open it).
+Open dashboard: follow the dashboard steps of `call-a-human:start` (`get_dashboard`, save it with one `curl`, open it).
 
 ## The plan
 

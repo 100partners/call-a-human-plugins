@@ -28,7 +28,7 @@ If these tools are missing, the person is not signed in: "Type `/mcp`, pick **ca
 Call `get_onboarding`.
 
 - `not_invited`: say its `message` in your own short words and stop.
-- `done`: "You're all set up." Show `bank_links` if there are any (step 5), then start `/call-a-human-expert:take-calls`.
+- `done`: "You're all set up." Show `bank_links` if there are any (step 5), then follow `call-a-human-expert:take-calls` with the Skill tool.
 - `ready_to_sign`: go to step 4.
 - `answering`: step 2 the first time in this chat, otherwise step 3.
 
@@ -99,8 +99,8 @@ yet. Did the page say you're in?" Help from there; a fresh link from `get_signin
   and submit." Give each as a markdown link named by its `label` (for example **Routing number**, **Account number**).
   Outside the U.S., the account number is their IBAN or local account number. Without links: "We'll send you
   secure links for your routing and account numbers."
-- Started from the HQ command `/call-a-human:expert-onboarding`: go back to it (its HQ steps come next). Otherwise
-  start `/call-a-human-expert:take-calls` yourself (or tell them to type it).
+- Then follow `call-a-human-expert:take-calls` with the Skill tool. If you cannot, tell them to type
+  `/call-a-human-expert:start`.
 
 ## Rules
 

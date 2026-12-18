@@ -1,6 +1,6 @@
 ---
 name: payouts
-description: For Call a Human experts. Your pay per customer you manage, your next payout date and amount, this month, and past pay periods. Use when the person types /call-a-human-expert:payouts, or, as an expert, asks about payouts, pay, earnings, when they get paid, or how much they've made.
+description: For Call a Human experts. Your pay per customer you manage, your next payout date and amount, this month, and past pay periods. Use when an expert asks about payouts, pay, earnings, when they get paid, or how much they've made.
 user-invocable: false
 allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_pay
 ---

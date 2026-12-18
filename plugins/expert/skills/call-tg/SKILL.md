@@ -1,8 +1,8 @@
 ---
 name: call-tg
-description: For Call a Human experts. Ask TG, the owner, for a live call when you need help, are stuck with a customer, or have a question. Use when the person types /call-a-human-expert:call-tg, or, as an expert, asks to talk to TG, get on a call with TG, or get help from the owner.
+description: For Call a Human experts. Ask TG, the owner, for a live call when you need help, are stuck with a customer, or have a question. Use when an expert asks to talk to TG, get on a call with TG, or get help from the owner.
 user-invocable: false
-allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__call_tg mcp__plugin_call-a-human-expert_call-a-human-expert__check_ticket mcp__plugin_call-a-human-expert_call-a-human-expert__wait_for_expert mcp__plugin_call-a-human-expert_call-a-human-expert__accept_match mcp__plugin_call-a-human-expert_call-a-human-expert__cancel_ticket Bash(sleep 5 && date -u +%FT%TZ)
+allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__call_tg mcp__plugin_call-a-human-expert_call-a-human-expert__check_ticket mcp__plugin_call-a-human-expert_call-a-human-expert__wait_for_expert mcp__plugin_call-a-human-expert_call-a-human-expert__accept_match mcp__plugin_call-a-human-expert_call-a-human-expert__cancel_ticket
 ---
 
 # Call a Human: call TG

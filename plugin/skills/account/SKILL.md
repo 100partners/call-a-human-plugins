@@ -1,6 +1,6 @@
 ---
 name: account
-description: The Call a Human team account - the plan (unlimited calls and tasks, monthly or quarterly), billing, the free first call and teammates. Use when the person types /call-a-human:account, or asks about their plan, price, starting or switching the plan, invoices, their card, cancelling or their team.
+description: The Call a Human team account - the plan (unlimited calls and tasks, monthly or quarterly), billing, the free first call and teammates. Use when the person asks about their plan, price, starting or switching the plan, invoices, their card, cancelling or their team.
 user-invocable: false
 argument-hint: "[plan, billing or team]"
 allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_minutes mcp__plugin_call-a-human_call-a-human__list_team
