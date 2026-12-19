@@ -44,7 +44,7 @@ answers are the person's own words: never invent them.
 2. "What's it for, and who will use it?" → `goal`
 3. "What does success, or 11 out of 10, look like for this task?" → `done_when`
 4. "Anything the team should know? What you have today, tools, access. Say skip if not." → `details`
-5. "Any links? A short video walking through it helps most (we recommend Supercut: https://supercut.ai), plus
+5. "Any links? A short video walking through it helps most (we recommend [Supercut](https://go.supercut.ai/tg)), plus
    docs, files or examples. Say skip if not." → `links` (a list of addresses). Files can be added on the task's
    page after it's sent.
 6. "When do you need it? Say skip if there's no rush." → `due` (send a date as YYYY-MM-DD when they give one, e.g. "Friday" → that Friday's date: the board flags the task once it's past due)
