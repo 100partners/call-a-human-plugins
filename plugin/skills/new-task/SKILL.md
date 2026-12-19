@@ -3,7 +3,7 @@ name: new-task
 description: Hand the Call a Human team a task to do for the person's team (async work, not a call), see the team's work and task queue, cancel a queued task, and review finished tasks. Use when the person asks Call a Human to do something for them, or asks about their tasks, their queue, the Work board, or a task waiting for review.
 user-invocable: false
 argument-hint: "[what you need done]"
-allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__list_work mcp__plugin_call-a-human_call-a-human__get_task mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) Bash(echo $HOME)
+allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__list_work mcp__plugin_call-a-human_call-a-human__get_task mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) Bash(echo $HOME) mcp__plugin_call-a-human_call-a-human__share_access mcp__plugin_call-a-human_call-a-human__add_expert_seat
 ---
 
 # Call a Human: new task
@@ -49,7 +49,11 @@ answers are the person's own words: never invent them.
 6. "When do you need it? Say skip if there's no rush." → `due` (send a date as YYYY-MM-DD when they give one, e.g. "Friday" → that Friday's date: the board flags the task once it's past due)
 
 An answer too thin to act on (under a sentence for 2 or 3): ask one follow-up, once. Never ask for passwords,
-keys or secrets: if access is needed, say the expert will ask for it safely.
+keys or secrets. If access is needed: for a key or login, offer `share_access` (a one-time secure page; the value
+never goes through this chat); for GitHub, Stripe, Google Cloud, Cloudflare, Vercel or HubSpot, offer
+`add_expert_seat` so the expert gets their own login. Otherwise the expert asks later and the team gets an email
+with a secure page. If the person pastes a key, password or token here anyway, don't repeat it or put it in the
+task: tell them to change it and share the new one with `share_access`.
 
 ## 2. Show it and ask
 

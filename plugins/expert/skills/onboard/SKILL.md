@@ -1,7 +1,7 @@
 ---
 name: onboard
 description: For new Call a Human experts. Onboard right here in Claude - the welcome and the role, your details, specialties and address - then sign your contractor agreement and attach your tax form on one short page. Use when the person types /call-a-human-expert:onboard, or a new expert asks to get set up, onboard, or sign their agreement.
-allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_onboarding mcp__plugin_call-a-human-expert_call-a-human-expert__save_onboarding_answers mcp__plugin_call-a-human-expert_call-a-human-expert__get_signing_link mcp__plugin_call-a-human-expert_call-a-human-expert__get_account
+allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_onboarding mcp__plugin_call-a-human-expert_call-a-human-expert__save_onboarding_answers mcp__plugin_call-a-human-expert_call-a-human-expert__get_signing_link mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__get_access_setup mcp__plugin_call-a-human-expert_call-a-human-expert__update_my_profile
 ---
 
 # Call a Human: expert onboarding
@@ -28,7 +28,8 @@ If these tools are missing, the person is not signed in: "Type `/mcp`, pick **ca
 Call `get_onboarding`.
 
 - `not_invited`: say its `message` in your own short words and stop.
-- `done`: "You're all set up." Give the payout line from step 5, then follow `call-a-human-expert:take-calls` with the Skill tool.
+- `done`: go to step 6 (access setup). When it's done too: "You're all set up." Give the payout line from step 5,
+  then follow `call-a-human-expert:take-calls` with the Skill tool.
 - `ready_to_sign`: go to step 4.
 - `answering`: step 2 the first time in this chat, otherwise step 3.
 
@@ -99,8 +100,27 @@ yet. Did the page say you're in?" Help from there; a fresh link from `get_signin
   `sent` it is: "You should see an email in your inbox right now to add your bank details for payouts. It comes from
   our parent company, 100 Partners LLC, through Mercury, our bank. Fill out the Mercury recipient form and you'll
   be added as a payout recipient." Add: "Not in your inbox? Check spam, or reply to Camila."
-- Then follow `call-a-human-expert:take-calls` with the Skill tool. If you cannot, tell them to type
-  `/call-a-human-expert:start`.
+- Then go to step 6.
+
+## Step 6: access to customers' tools
+
+Customers will give them access to their tools and keys through Call a Human, never by email or chat. Say that in
+one line, then call `get_access_setup` and walk through what's in `missing`, one at a time, checking with
+`get_access_setup` again after each:
+
+1. **Their address:** "Your Call a Human address is {address}. Customers invite you at {address with +customer}
+   for their tools; it forwards to your inbox while you work with them. It only receives: never send from it."
+   `inbox_confirmed` false: "Cloudflare just sent you an email to confirm your inbox. Click the link in it, then say
+   done." No address yet: "It's being set up; it shows up here in a few minutes."
+2. **GitHub (optional, for developers):** "Customers invite you to GitHub by username. Use a GitHub account whose
+   email is your Call a Human address (set it private on GitHub). What's the username?" Save it with
+   `update_my_profile` (`github_username`). Skip if they don't use GitHub.
+
+Don't block on a step they can't do right now: say what's left and that `/call-a-human-expert:start access` picks
+it up later. When `missing` is empty: "You're all set up." Then follow `call-a-human-expert:take-calls` with the
+Skill tool. If you cannot, tell them to type `/call-a-human-expert:start`.
+
+The full guide: `/call-a-human-expert:start access`.
 
 ## Rules
 

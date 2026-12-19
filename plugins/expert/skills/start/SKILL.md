@@ -1,7 +1,7 @@
 ---
 name: start
 description: The one Call a Human expert command. Open requests, your dashboard of calls and tasks, go online or offline, your customers, pay, profile, and a call with TG, all by saying what you need after /call-a-human-expert:start. Use when the person types /call-a-human-expert:start or /call-a-human-expert, or, as an expert, asks Call a Human for anything.
-argument-hint: "requests · dashboard · online · offline · customers · pay · profile · call TG"
+argument-hint: "requests · dashboard · online · offline · customers · access · pay · profile · call TG"
 allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__get_dashboard mcp__plugin_call-a-human-expert_call-a-human-expert__set_availability Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) Bash(echo $HOME)
 ---
 
@@ -38,9 +38,11 @@ Match the request and follow that skill's instructions with the Skill tool, pass
 | requests, bounties, accept, pass, their calls | `call-a-human-expert:take-calls` |
 | offline, away, traveling, day off, back, online | `call-a-human-expert:time-off` |
 | their customers, a customer's open tasks | `call-a-human-expert:customers` |
+| access to a customer's tool, key, login or MCP; their callahuman.co address; where keys are kept | `call-a-human-expert:access` |
 | pay, payouts, earnings | `call-a-human-expert:payouts` |
 | profile, bio, photo, links | `call-a-human-expert:profile` |
 | a call with TG, help from the owner | `call-a-human-expert:call-tg` |
+| call a customer, call someone back | `call-a-human-expert:call-customer` |
 | onboarding, agreement, tax form | `call-a-human-expert:onboard` |
 | their dashboard, board, "what do I have" | the dashboard steps below |
 

@@ -135,3 +135,6 @@ the message. If the tool is not in the tool list, give them the address camila@c
 - Never show raw JSON.
 - A customer's request is private. Show it here only, and never put it anywhere else.
 - Room links belong to the expert. Give them as returned and never open them.
+- Never ask a customer for a password, key or token on a call, in notes, comments or email. If the work needs
+  access, ask after the call with `request_access` (follow `call-a-human-expert:access`). If a customer reads one
+  out or pastes one, tell them to change it and share the new one through the secure page.
