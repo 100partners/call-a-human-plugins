@@ -218,11 +218,14 @@ then say "The recap is being written. It's emailed to you too. Ask me for it any
 1. {follow-ups for the person, then resources, numbered}
 
 Then `get_account` again, and one picker: header `Next`, question "What next?", options:
+- `Hand over your free task` ("Up to an hour of work, sent back for your review"), first, when
+  `team.free_task_available` and `team.can_start_task` (TG 2026-12-19: call first, then the free task): follow
+  `call-a-human:new-task`, with what the call turned up as the first answer when it fits.
 - `Do 1` (or the most useful step): do only that. Read first, say what you will change before you change it.
 - `Open dashboard` ("Your calls, tasks and team on one page"), always on their first call; otherwise when there is room.
 - `Start the plan` ("Unlimited calls and tasks"), only when `team.can_request` is now false: give the link from
   `team.call_blocked`.
-- `Rate {expert first name}`: ask the stars (1–5) and an optional line, then `rate_call` with the `call_id` from
+- `Rate {expert first name}` (left out when the picker already has four options: the recap email has rating too): ask the stars (1–5) and an optional line, then `rate_call` with the `call_id` from
   `get_past_calls`. Already rated (from the email): say so in one line.
 
 Open dashboard: follow the dashboard steps of `call-a-human:start` (`get_dashboard`, save it with one `curl`, open it).

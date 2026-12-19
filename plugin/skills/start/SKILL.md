@@ -18,8 +18,12 @@ offer `add_expert_seat`.
 
 `/call-a-human` · {team, or their first name}
 
-{One line from `get_account`: "Your free first call is ready." when `team.free_call_available`, "Your plan is
-active." when `team.plan` is set, otherwise "No plan yet."}
+{One line from `get_account`: "Your free first call is ready." when `team.free_call_available` (add "Your first
+task is free too, right after it." when `team.free_task_available`), "Your free task is ready: up to an hour of
+work." when the call is used and `team.free_task_available` and `team.can_start_task`, "Your plan is active."
+when `team.plan` is set, otherwise "No plan yet."}
+
+TG 2026-12-19: call first, then task. Always present them in that order.
 
 Also here: recaps of past calls · billing and plan · your team. Or just say what you need.
 
@@ -36,7 +40,8 @@ four choices in bold and wait.
 Options, in this order (all four, every time):
 1. `Start a call` ("Get your expert on a live call now"). When `team.can_request` is false, `Start the plan`
    ("Unlimited calls and tasks") instead: picked, say `team.call_blocked` word for word.
-2. `Hand over a task` ("The team does it and sends it back for review")
+2. `Hand over a task` ("The team does it and sends it back for review"; "Your free task: up to an hour of work"
+   when `team.free_task_available` and `team.can_start_task`)
 3. `Open dashboard` ("Calls, tasks and team on one page")
 4. `Recaps` ("What was said on past calls")
 
