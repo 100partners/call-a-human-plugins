@@ -1,6 +1,6 @@
 {
   "name": "call-a-human",
-  "version": "2.9.1",
+  "version": "2.10.0",
   "description": "Call a Human from inside Claude Code. One command, /call-a-human:start: say what you need (a call, a task, your dashboard, recaps, billing, team) and it does it.",
   "author": {
     "name": "Call a Human"

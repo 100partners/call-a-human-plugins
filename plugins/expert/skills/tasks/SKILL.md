@@ -2,7 +2,7 @@
 name: tasks
 description: For Call a Human experts. Work a customer's task from its HQ folder - see your tasks, start one, ask the customer a question, post progress, and deliver the finished work (note and files) so it goes to Review. Use when the person asks about their tasks, says start, deliver, hand in, send for review, "I'm done", or asks the customer something about a task.
 user-invocable: false
-allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__list_my_tasks mcp__plugin_call-a-human-expert_call-a-human-expert__get_task mcp__plugin_call-a-human-expert_call-a-human-expert__move_task mcp__plugin_call-a-human-expert_call-a-human-expert__comment_on_task mcp__plugin_call-a-human-expert_call-a-human-expert__deliver_task Read Bash(curl -fsS -F files=@*)
+allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__list_my_tasks mcp__plugin_call-a-human-expert_call-a-human-expert__get_task mcp__plugin_call-a-human-expert_call-a-human-expert__move_task mcp__plugin_call-a-human-expert_call-a-human-expert__comment_on_task mcp__plugin_call-a-human-expert_call-a-human-expert__deliver_task mcp__plugin_call-a-human-expert_call-a-human-expert__request_access Read Bash(curl -fsS -F files=@*)
 ---
 
 # Call a Human: work a task
@@ -19,6 +19,10 @@ customer pays), with `TASK.md` (the brief, due date, comments) at its top. Do th
 
 Then call `get_task` for the latest stage, comments and `moves` (what you may do now). Read new comments before working:
 the customer may have answered or changed something.
+
+Check `access` too: the tools the task needs. `requested` means the customer has a secure page to add it and hasn't
+yet; say so, and work on what you can meanwhile. `missing` means nobody asked: ask with `request_access` (after the
+expert's yes to the why). Never ask for a value in a comment or in chat.
 
 ## 2. Start, ask, comment
 

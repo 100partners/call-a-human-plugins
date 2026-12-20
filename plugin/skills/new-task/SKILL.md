@@ -36,7 +36,7 @@ then come back here.
 
 ## 1. Fill the form, one question at a time
 
-The form has six questions. Ask only what the person has not already said (in what they typed, or earlier in
+The form has seven questions. Ask only what the person has not already said (in what they typed, or earlier in
 this session). Read the project's README or CLAUDE.md first when it helps you ask a sharper question, but the
 answers are the person's own words: never invent them.
 
@@ -48,13 +48,17 @@ answers are the person's own words: never invent them.
    docs, files or examples. Say skip if not." → `links` (a list of addresses). Files can be added on the task's
    page after it's sent.
 6. "When do you need it? Say skip if there's no rush." → `due` (send a date as YYYY-MM-DD when they give one, e.g. "Friday" → that Friday's date: the board flags the task once it's past due)
+7. "Which of your tools will this touch? For example your website, email software or CRM. Say skip if none." →
+   `tools`, one entry per tool they name: `name` as they say it ("Webflow", "HubSpot", "our WordPress site"), `kind`
+   (`login` for a website or app login, `api_key`, `mcp` for a connector, or `seat` for GitHub, Stripe, Google Cloud,
+   Cloudflare, Vercel or HubSpot) and `why` (what the expert needs it for, in their words). Suggest the obvious ones
+   from the task ("A landing page: is the site on Webflow, WordPress...?"), but only list tools they confirm. Names
+   only: never ask for a password or key.
 
 An answer too thin to act on (under a sentence for 2 or 3): ask one follow-up, once. Never ask for passwords,
-keys or secrets. If access is needed: for a key or login, offer `share_access` (a one-time secure page; the value
-never goes through this chat); for GitHub, Stripe, Google Cloud, Cloudflare, Vercel or HubSpot, offer
-`add_expert_seat` so the expert gets their own login. Otherwise the expert asks later and the team gets an email
-with a secure page. If the person pastes a key, password or token here anyway, don't repeat it or put it in the
-task: tell them to change it and share the new one with `share_access`.
+keys or secrets. The tools in 7 are checked when the task is sent: anything the team hasn't shared yet gets a
+secure page, so don't collect access here. If the person pastes a key, password or token here anyway, don't repeat
+it or put it in the task: tell them to change it and share the new one with `share_access`.
 
 ## 2. Show it and ask
 
@@ -67,6 +71,7 @@ task: tell them to change it and share the new one with `share_access`.
 - **Background:** {details}
 - **Links:** {links}
 - **Needed by:** {due}
+- **Tools:** {tool names}
 
 (Leave out a line they skipped.) Then: "The Call a Human team does this and sends it back for your review. One
 task at a time: if one is open, this waits in your queue." When `team.free_task_available` is true and there is
@@ -83,6 +88,10 @@ steps of `/call-a-human:start` say (one `curl`, then `open`). The page opens on 
 - not queued: "Sent. It's open on your dashboard. An expert picks it up, and you'll get an email when it's ready to review."
 - queued: "Added to your queue at #{queue_position}, and open on your dashboard. It starts as soon as the task before it goes to review."
 If the page can't be saved or opened, say the line without "open on your dashboard" and go on.
+
+Then access, from `access` in the answer: for each tool with status `requested`, one line: "To do this the expert
+needs your {name}. Add it here: {link}" (the link as is: a secure page; it's also in their email). Tools `on_file`
+need nothing. Say nothing else about access, and never ask for the value in chat.
 
 On a refusal about the plan: say it word for word (it has the link to start the plan) and stop.
 
