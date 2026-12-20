@@ -41,9 +41,11 @@ task's files are read and written there, by absolute path: never in the session'
 6. **Name the session after the task.** With the Write tool, write one line, `<customer> · <task title>` (the
    customer's short name; 60 characters at most, cut the title with `…`), to
    `${CLAUDE_PLUGIN_DATA}/session-titles/${CLAUDE_SESSION_ID}.txt`. The session takes that name at the next message
-   (the plugin's hook reads it), so the expert's session list stays organized. If a tool that sets this session's
-   title is available (in the Claude app), call it with the same name too. Once per task; skip it when it's already
-   named for this task.
+   (the plugin's hook reads it), so the expert's session list stays organized. In the Claude app the sidebar keeps its
+   own title and ignores the hook, so there also call the app's `set_session_title` tool with `session_id` `self` and
+   the same name; if it isn't loaded yet, find it with ToolSearch (query `set_session_title`) first. Do this every time the session lands on a
+   task: a task started here, picked from the list, opened from its folder, or named by ref or title, and again when
+   the expert switches to another task. Skip it only when the session is already named for this task.
 7. Say which task and the folder you're working in, then work only there. Files to hand over go in its `deliver/`.
 8. **Started somewhere else?** If this session didn't open inside the customer's folder, add one line: next time, open
    Claude in their folder (`<customer folder>`): in the Claude app pick that folder, or in a terminal
@@ -83,8 +85,9 @@ stage: "<stage>"
 - In a task folder (or below one): read `TASK.md`; its `task_id` is the task.
 - They named a ref or a title: use it (tools take the id or the ref).
 
-Then call `get_task` for the latest stage, comments and `moves` (what you may do now). Read new comments before working:
-the customer may have answered or changed something.
+Then call `get_task` for the latest stage, comments and `moves` (what you may do now), and name the session after the
+task (step 6 above) unless it already is. Read new comments before working: the customer may have answered or changed
+something.
 
 Check `access` too: the tools the task needs. `requested` means the customer has a secure page to add it and hasn't
 yet; say so, and work on what you can meanwhile. `missing` means nobody asked: ask with `request_access` (after the
