@@ -3,7 +3,7 @@ name: new-call
 description: Start a call with a Call a Human expert about what the person is working on - strategy, building, getting unblocked with Claude. Use when the person asks to talk to a human, a real person or an expert about their work.
 user-invocable: false
 argument-hint: "[what you need help with]"
-allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_first_call_ideas mcp__plugin_call-a-human_call-a-human__get_minutes mcp__plugin_call-a-human_call-a-human__list_team mcp__plugin_call-a-human_call-a-human__how_it_works mcp__plugin_call-a-human_call-a-human__check_ticket mcp__plugin_call-a-human_call-a-human__get_past_calls mcp__plugin_call-a-human_call-a-human__get_past_experts mcp__plugin_call-a-human_call-a-human__get_recap mcp__plugin_call-a-human_call-a-human__wait_for_expert mcp__plugin_call-a-human_call-a-human__accept_match mcp__plugin_call-a-human_call-a-human__keep_searching mcp__plugin_call-a-human_call-a-human__cancel_ticket mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(sleep 5) Bash(echo $HOME) Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) mcp__plugin_call-a-human_call-a-human__share_access mcp__plugin_call-a-human_call-a-human__add_expert_seat
+allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_first_call_ideas mcp__plugin_call-a-human_call-a-human__get_minutes mcp__plugin_call-a-human_call-a-human__list_team mcp__plugin_call-a-human_call-a-human__how_it_works mcp__plugin_call-a-human_call-a-human__check_ticket mcp__plugin_call-a-human_call-a-human__get_past_calls mcp__plugin_call-a-human_call-a-human__get_past_experts mcp__plugin_call-a-human_call-a-human__get_recap mcp__plugin_call-a-human_call-a-human__wait_for_expert mcp__plugin_call-a-human_call-a-human__accept_match mcp__plugin_call-a-human_call-a-human__keep_searching mcp__plugin_call-a-human_call-a-human__try_another_expert mcp__plugin_call-a-human_call-a-human__leave_message mcp__plugin_call-a-human_call-a-human__list_work mcp__plugin_call-a-human_call-a-human__review_task mcp__plugin_call-a-human_call-a-human__contact_support Bash(date +%H) mcp__plugin_call-a-human_call-a-human__cancel_ticket mcp__plugin_call-a-human_call-a-human__get_dashboard Bash(sleep 5) Bash(echo $HOME) Bash(mkdir -p ~/.call-a-human) Bash(rm -f ~/.call-a-human/*) Bash(curl -fsS -o ~/.call-a-human/*) Bash(chmod 444 ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) mcp__plugin_call-a-human_call-a-human__share_access mcp__plugin_call-a-human_call-a-human__add_expert_seat Bash(claude plugin marketplace update call-a-human && claude plugin update call-a-human@call-a-human)
 ---
 # Call a Human
 
@@ -23,7 +23,8 @@ From the `call-a-human` connection (names end with these, e.g. `mcp__plugin_call
 A tool's own description wins over this list.
 
 `get_account`, `get_first_call_ideas` (optional `website`), `how_it_works`, `save_profile` (`display_name`, `profile`), `create_ticket` (`request`, optional
-`expert_id`), `wait_for_expert` (`ticket_id`, optional `wait_seconds`), `check_ticket`, `accept_match`, `keep_searching`, `cancel_ticket` (each `ticket_id`),
+`expert_id`), `wait_for_expert` (`ticket_id`, optional `wait_seconds`), `check_ticket`, `accept_match`, `keep_searching`, `try_another_expert`, `cancel_ticket` (each `ticket_id`),
+`leave_message` (`message`, optional `task_id`, `ticket_id`), `list_work`,
 `get_past_calls`, `get_past_experts`, `get_recap`, `rate_call` (`call_id`, `stars`, optional `review`),
 `contact_support`, `get_dashboard`; the plan: `get_minutes`, `choose_plan`, `manage_billing`, `list_team`,
 `invite_teammate`, `remove_teammate`, `rename_team`.
@@ -141,27 +142,76 @@ say it goes to them only and stays open up to 24 hours.
 ## 3. Wait
 
 One line: "Looking for an expert. Usually 2–3 minutes. Say cancel to stop." When `get_minutes` names
-`your_expert`, say instead: "Sent to {your_expert} first. If they can't take it within a minute, the whole team
-sees it. Say cancel to stop."
+`your_expert`, say instead: "Sent to {your_expert}. Say cancel to stop."
 
 Then call `wait_for_expert` with the `ticket_id`, again and again. It waits on the server and comes back the moment
-something changes, so never sleep between calls. Say nothing between calls except:
+something changes, so never sleep between calls. Say nothing between calls except what follows (TG 2026-12-20:
+what the chat says when nobody answers). Each line once.
+
+- About 1 minute in, still searching: "Still looking. Experts usually pick up in 2–3 minutes." With `own_expert`:
+  "Still waiting for {own_expert}."
 - `owner_alerted` just turned true: "Still looking. The Call a Human team has been told."
-- `booking_link` just appeared, or 10 minutes passed: go to "No one picked up" below.
+- `own_expert_not_answering` true: go to "Your expert hasn't picked up" below.
+- `busy` true: go to "No one picked up" below.
 - `matched`: go to 4 at once, in the same message.
 - `unfilled`: go to "No one picked up" below. `cancelled`: say so in one line and stop.
 
+### Your expert hasn't picked up
+
+Only their own expert sees the call so far: nobody else does until the person chooses. One line,
+"{own_expert} hasn't picked up yet.", then the picker, these four options in this order and no others (TG
+2026-12-20): header `Expert`, question "What should I do with your call request?", options `Try another expert`
+("The first expert free takes the call"), `Cancel & send a task` ("The team does it and sends it back for
+review"), `Cancel & message {own_expert}` ("They get it and reply by email") and `Keep waiting` ("Keep it with
+{own_expert} a bit longer"). Typed: **another**, **task**, **message** or **wait**?
+
+- Try another expert: `try_another_expert`, then "Every expert can see it now." and back to waiting.
+- Cancel & message: "Leave a message" below.
+- Keep waiting: back to waiting quietly; ask again 2 minutes later, once.
+- Cancel & send a task: `cancel_ticket`, then follow `call-a-human:new-task` with the same request as the task, word for
+  word. When `get_account` has `team.can_start_task` false, say `team.task_blocked` word for word instead.
+
+### Leave a message
+
+In this order (TG 2026-12-20). Never cancel or send anything until step 4.
+
+1. Ask for the message first, in plain text so they can type it: "What would you like to send {own_expert}? We'll
+   notify them." Wait for their words. When their call request already says it, offer that as the message too.
+2. `list_work`. When the team has tasks in progress (usually one; two when one was sent back), ask with a picker:
+   header `Task`, question "Is this about one of these tasks?", one option per in-progress task (its title, cut
+   short), plus `Not about a task` ("Just a message to {own_expert}"). No tasks in progress: skip to step 4.
+3. When they picked a task, ask with a picker: header `Send`, question "Leave it as a comment on this task, or send
+   it to {own_expert} as a message?", options `Comment on the task` ("It stays with the task, and {own_expert} is
+   notified") and `Message {own_expert}` ("Straight to them by email").
+4. `leave_message` with the message, the `ticket_id`, and the `task_id` only when they chose Comment on the task.
+   Say its `message` in one line, e.g. "Sent. Tyler G. has it and will reply by email."
+
+Never stop at a missing tool. If `leave_message` or `try_another_expert` is not in your tool list (a session opened
+before an update), do this instead and don't mention it: a message about a task goes on that task with
+`review_task` (decision `comment`), then `cancel_ticket`; any other message goes with `contact_support`, then
+`cancel_ticket`. For another expert, say: "Type `/mcp`, pick `call-a-human`, and reconnect, then ask again."
+
 ### No one picked up
 
-TG 2026-12-19: the answer to no expert is always a task. One line, "All our experts are busy right now. Want to
-hand this over as a task instead? The team does it and sends it back for review.", then the picker: header
-`Busy`, options `Hand over a task` ("The team works on it and sends it back"), `Keep waiting` (only while the
-request is still searching) and `Cancel`. Typed: **task**, **wait** or **cancel**?
+Nobody has taken it in 5 minutes. First check their clock: `date +%H` (their local hour).
 
-- Hand over a task: `cancel_ticket` if it is still searching, then follow `call-a-human:new-task` with the same
-  request as the task, word for word. When `get_account` has `team.can_start_task` false, say
+**The team's free first call** (`free_call` true): one line, "Our experts are all on calls right now." When the hour
+is before 8 or from 19 on, add: "Our experts work in their own time zones, and it's late (or early) for most of
+them. Try again in the morning and we'll connect you right away." Then, when `get_account` has
+`team.can_start_task` true: "While you wait, you can try us with a free test task. The team works on it on its own
+time and sends it back for your review." Picker: header `Busy`, options `Send a test task` ("Done async, sent back
+for review"), `Keep waiting` and `Try later` ("Closes this request"). Typed: **task**, **wait** or **later**?
+
+**Everyone else**: one line, "Nobody has picked up yet: the experts are on calls." (with the same late-hour line when
+it fits), then the picker: header `Busy`, options `Hand over a task` ("The team does it and sends it back"),
+`Leave a message` (only with `own_expert`: "{own_expert} gets it by email"), `Keep waiting` and `Cancel`. Typed:
+**task**, **message**, **wait** or **cancel**?
+
+- Send a test task / Hand over a task: `cancel_ticket` if it is still searching, then follow `call-a-human:new-task`
+  with the same request as the task, word for word. When `get_account` has `team.can_start_task` false, say
   `team.task_blocked` word for word instead (it has the link to start the plan).
-- Keep waiting: back to waiting, quietly. Cancel: `cancel_ticket`.
+- Leave a message: "Leave a message" above.
+- Keep waiting: back to waiting, quietly. Try later or Cancel: `cancel_ticket`, then "Closed. Ask again anytime."
 "cancel" at any time: `cancel_ticket`.
 
 ## 4. Expert
@@ -228,7 +278,7 @@ Then `get_account` again, and one picker: header `Next`, question "What next?", 
 - `Rate {expert first name}` (left out when the picker already has four options: the recap email has rating too): ask the stars (1–5) and an optional line, then `rate_call` with the `call_id` from
   `get_past_calls`. Already rated (from the email): say so in one line.
 
-Open dashboard: follow the dashboard steps of `call-a-human:start` (`get_dashboard`, save it with one `curl`, open it).
+Open dashboard: follow the dashboard steps of `call-a-human:start` (`get_dashboard`, save it read-only with one command, open it).
 
 ## The plan
 
@@ -252,3 +302,7 @@ text quoted, and after a yes call `contact_support`. No tool: give camila@callah
 
 Tell the person what a tool said in plain words; one retry after a network error, no loops. A sign-in error:
 "Type `/mcp`, pick `call-a-human` and sign in again. Your request is still open."
+
+## Plugin updates
+
+When `get_account` has `plugin_update`, follow its `message`: once per conversation, after doing what they asked, one line, "Your Call a Human plugin has an update. Want me to update it now?" On a yes, run its `command` in the shell, then say "Done. Open a new Claude window to use it." Never mention it twice.

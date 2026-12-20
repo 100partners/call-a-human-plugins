@@ -2,7 +2,10 @@
   "mcpServers": {
     "call-a-human-expert": {
       "type": "http",
-      "url": "https://callahuman.co/expert/mcp"
+      "url": "https://callahuman.co/expert/mcp",
+      "headers": {
+        "X-CAH-Plugin": "1.24.0"
+      }
     }
   }
 }

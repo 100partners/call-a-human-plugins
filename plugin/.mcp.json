@@ -2,7 +2,10 @@
   "mcpServers": {
     "call-a-human": {
       "type": "http",
-      "url": "https://callahuman.co/mcp"
+      "url": "https://callahuman.co/mcp",
+      "headers": {
+        "X-CAH-Plugin": "2.13.0"
+      }
     }
   }
 }

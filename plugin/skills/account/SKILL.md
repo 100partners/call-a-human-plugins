@@ -3,7 +3,7 @@ name: account
 description: The Call a Human team account - the plan (unlimited calls and tasks, monthly or quarterly), billing, the free first call and teammates. Use when the person asks about their plan, price, starting or switching the plan, invoices, their card, cancelling or their team.
 user-invocable: false
 argument-hint: "[plan, billing or team]"
-allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_minutes mcp__plugin_call-a-human_call-a-human__list_team
+allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_minutes mcp__plugin_call-a-human_call-a-human__list_team Bash(claude plugin marketplace update call-a-human && claude plugin update call-a-human@call-a-human)
 ---
 
 # Call a Human: account
@@ -47,3 +47,7 @@ words already say which.
 
 Rules: money moves only after a clear yes to the exact amount. A refusal from a tool is told to the person in
 plain words; do not retry in a loop.
+
+## Plugin updates
+
+When `get_account` has `plugin_update`, follow its `message`: once per conversation, after doing what they asked, one line, "Your Call a Human plugin has an update. Want me to update it now?" On a yes, run its `command` in the shell, then say "Done. Open a new Claude window to use it." Never mention it twice.

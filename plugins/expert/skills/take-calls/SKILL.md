@@ -3,7 +3,7 @@ name: take-calls
 description: For Call a Human experts. See open requests and accept or pass, get a brief on the customer before a call, see your calls, read a recap and leave a note, and rate a customer. Use when a Call a Human expert asks about open requests, bounties, their calls or a recap.
 user-invocable: false
 argument-hint: "[requests | my calls | recap <id>]"
-allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__list_open_bounties mcp__plugin_call-a-human-expert_call-a-human-expert__get_expert_calls mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_profile mcp__plugin_call-a-human-expert_call-a-human-expert__get_customer_profile mcp__plugin_call-a-human-expert_call-a-human-expert__get_recap
+allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__list_open_bounties mcp__plugin_call-a-human-expert_call-a-human-expert__get_expert_calls mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_profile mcp__plugin_call-a-human-expert_call-a-human-expert__get_customer_profile mcp__plugin_call-a-human-expert_call-a-human-expert__get_recap Bash(claude plugin marketplace update call-a-human && claude plugin update call-a-human-expert@call-a-human)
 ---
 
 # Call a Human: take calls
@@ -138,3 +138,7 @@ the message. If the tool is not in the tool list, give them the address camila@c
 - Never ask a customer for a password, key or token on a call, in notes, comments or email. If the work needs
   access, ask after the call with `request_access` (follow `call-a-human-expert:access`). If a customer reads one
   out or pastes one, tell them to change it and share the new one through the secure page.
+
+## Plugin updates
+
+When `get_account` has `plugin_update`, follow its `message`: once per conversation, after doing what they asked, one line, "Your Call a Human plugin has an update. Want me to update it now?" On a yes, run its `command` in the shell, then say "Done. Open a new Claude window to use it." Never mention it twice.

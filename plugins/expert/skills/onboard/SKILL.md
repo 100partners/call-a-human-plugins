@@ -1,7 +1,7 @@
 ---
 name: onboard
 description: For new Call a Human experts. Onboard right here in Claude - the welcome and the role, your details, specialties and address - then sign your contractor agreement and attach your tax form on one short page. Use when the person types /call-a-human-expert:onboard, or a new expert asks to get set up, onboard, or sign their agreement.
-allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_onboarding mcp__plugin_call-a-human-expert_call-a-human-expert__save_onboarding_answers mcp__plugin_call-a-human-expert_call-a-human-expert__get_signing_link mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__get_access_setup mcp__plugin_call-a-human-expert_call-a-human-expert__update_my_profile
+allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_onboarding mcp__plugin_call-a-human-expert_call-a-human-expert__save_onboarding_answers mcp__plugin_call-a-human-expert_call-a-human-expert__get_signing_link mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__get_access_setup mcp__plugin_call-a-human-expert_call-a-human-expert__update_my_profile Bash(claude plugin marketplace update call-a-human && claude plugin update call-a-human-expert@call-a-human)
 ---
 
 # Call a Human: expert onboarding
@@ -132,3 +132,7 @@ The full guide: `/call-a-human-expert:start access`.
 - Customers, never clients.
 - Never invent pay, hours or terms. Use the tool's words.
 - Questions you can't answer: camila@callahuman.co.
+
+## Plugin updates
+
+When `get_account` has `plugin_update`, follow its `message`: once per conversation, after doing what they asked, one line, "Your Call a Human plugin has an update. Want me to update it now?" On a yes, run its `command` in the shell, then say "Done. Open a new Claude window to use it." Never mention it twice.

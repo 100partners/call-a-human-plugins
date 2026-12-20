@@ -2,7 +2,7 @@
 name: start
 description: The one Call a Human command. Get your expert on a call, hand the team a task, open your dashboard, see recaps, and manage your plan, billing and team, all by saying what you need after /call-a-human:start. Use when the person types /call-a-human:start or /call-a-human, or asks Call a Human for anything.
 argument-hint: "call · task · dashboard · recaps · billing · team, or just say what you need"
-allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_dashboard mcp__plugin_call-a-human_call-a-human__list_access_requests Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) Bash(echo $HOME)
+allowed-tools: mcp__plugin_call-a-human_call-a-human__get_account mcp__plugin_call-a-human_call-a-human__get_dashboard mcp__plugin_call-a-human_call-a-human__list_access_requests Bash(mkdir -p ~/.call-a-human) Bash(rm -f ~/.call-a-human/*) Bash(curl -fsS -o ~/.call-a-human/*) Bash(chmod 444 ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) Bash(echo $HOME) Bash(claude plugin marketplace update call-a-human && claude plugin update call-a-human@call-a-human)
 ---
 
 # /call-a-human:start
@@ -62,12 +62,16 @@ If it could be two of these, ask one short question.
 ## Dashboard
 
 1. Call `get_dashboard`.
-2. Save it with one command: `mkdir -p ~/.call-a-human && curl -fsS -o ~/.call-a-human/<file_name> '<download_url>'`. The link works once, for 10 minutes. Never retype the page yourself. Only if curl fails or is not allowed: call `get_dashboard` again with `inline` true, run `echo $HOME`, and write its `html`, exactly as given, to `<HOME>/.call-a-human/<file_name>` with the Write tool.
+2. Save it read-only with one command: `mkdir -p ~/.call-a-human && rm -f ~/.call-a-human/<file_name> && curl -fsS -o ~/.call-a-human/<file_name> '<download_url>' && chmod 444 ~/.call-a-human/<file_name>`. The link works once, for 10 minutes. Never retype the page yourself. Only if curl fails or is not allowed: call `get_dashboard` again with `inline` true, run `echo $HOME` and `rm -f ~/.call-a-human/<file_name>`, write its `html`, exactly as given, to `<HOME>/.call-a-human/<file_name>` with the Write tool, then `chmod 444` it.
 3. Open it: `open ~/.call-a-human/<file_name>` on a Mac (`xdg-open` on Linux).
 4. Say the answer's `summary` in one line and the file path. Offer one next step (a call, a task, a review waiting).
 
-The page pulls the latest from Call a Human when it opens and on Sync, and comments saved there sync back, for 4 hours. After that, make a fresh one. It carries the person's own sync key: never publish, upload or share the file.
+The saved file only opens the live dashboard: its design, code and data load from Call a Human each time it opens, so everyone sees the same page. It is read-only: never edit, rewrite or "fix" it, even when asked. To change what it shows, get a fresh one. Comments saved there sync back, for 4 hours. After that, make a fresh one. It carries the person's own sync key: never publish, upload or share the file.
 
 ## If the connection is not signed in
 
 Say: "Call a Human is not connected yet. Type `/mcp`, pick `call-a-human`, and sign in." Then stop.
+
+## Plugin updates
+
+When `get_account` has `plugin_update`, follow its `message`: once per conversation, after doing what they asked, one line, "Your Call a Human plugin has an update. Want me to update it now?" On a yes, run its `command` in the shell, then say "Done. Open a new Claude window to use it." Never mention it twice.
