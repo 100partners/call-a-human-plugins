@@ -1,7 +1,7 @@
 ---
 name: start
 description: The one Call a Human expert command. Open requests, your dashboard of calls and tasks, go online or offline, your customers, pay, profile, and a call with TG, all by saying what you need after /call-a-human-expert:start. Use when the person types /call-a-human-expert:start or /call-a-human-expert, or, as an expert, asks Call a Human for anything.
-argument-hint: "tasks · deliver · requests · dashboard · online · offline · customers · access · pay · profile · call TG"
+argument-hint: "task · deliver · requests · dashboard · online · offline · customers · access · pay · profile · call TG"
 allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_account mcp__plugin_call-a-human-expert_call-a-human-expert__get_dashboard mcp__plugin_call-a-human-expert_call-a-human-expert__set_availability Bash(mkdir -p ~/.call-a-human) Bash(curl -fsS -o ~/.call-a-human/*) Bash(open ~/.call-a-human/*) Bash(xdg-open ~/.call-a-human/*) Bash(echo $HOME)
 ---
 
@@ -16,16 +16,16 @@ to click):
 
 `/call-a-human-expert` · {their first name}
 
-Also here: your tasks and delivering one · your customers · pay · your profile · call TG. Or just say what you need.
+Also here: delivering a task · online or offline · your customers · pay · your profile. Or just say what you need.
 
 Ask with `AskUserQuestion` (header `Start`, question "What do you want to do?") in the same message, so they can
 click. Its typed row covers everything else. Without `AskUserQuestion`, end the card with the four choices in bold
 and wait.
 
 Options, in this order:
-1. `Requests` ("Calls and tasks waiting for an expert")
-2. `Open dashboard` ("Your board of calls and tasks")
-3. `Online / offline` ("Take requests, or step away for a while")
+1. `Start a task` ("Pick a customer's task and work in its HQ folder")
+2. `Requests` ("Calls and tasks waiting for an expert")
+3. `Open dashboard` ("Your board of calls and tasks")
 4. `Call TG` ("Ask TG for a live call")
 
 ## Routing
@@ -37,7 +37,7 @@ Match the request and follow that skill's instructions with the Skill tool, pass
 | `recap <call id>`, a recap, a transcript | `call-a-human-expert:take-calls`, passing `recap <call id>`: it opens that recap and transcript with `get_recap` |
 | requests, bounties, accept, pass, their calls | `call-a-human-expert:take-calls` |
 | offline, away, traveling, day off, back, online | `call-a-human-expert:time-off` |
-| their tasks, start a task, deliver, hand in, send for review, "I'm done", ask the customer about a task, a task ref | `call-a-human-expert:tasks` |
+| `Start a task`, `task`, work on a task, their tasks, start a task, deliver, hand in, send for review, "I'm done", ask the customer about a task, a task ref | `call-a-human-expert:tasks` |
 | their customers, a customer's open tasks | `call-a-human-expert:customers` |
 | access to a customer's tool, key, login or MCP; their callahuman.co address; where keys are kept | `call-a-human-expert:access` |
 | pay, payouts, earnings | `call-a-human-expert:payouts` |

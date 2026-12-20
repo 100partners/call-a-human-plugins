@@ -2,20 +2,76 @@
 name: tasks
 description: For Call a Human experts. Work a customer's task from its HQ folder - see your tasks, start one, ask the customer a question, post progress, fix or remove a comment, and deliver the finished work (note and files) so it goes to Review. Use when the person asks about their tasks, says start, deliver, hand in, send for review, "I'm done", or asks the customer something about a task.
 user-invocable: false
-allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__list_my_tasks mcp__plugin_call-a-human-expert_call-a-human-expert__get_task mcp__plugin_call-a-human-expert_call-a-human-expert__move_task mcp__plugin_call-a-human-expert_call-a-human-expert__comment_on_task mcp__plugin_call-a-human-expert_call-a-human-expert__edit_task_comment mcp__plugin_call-a-human-expert_call-a-human-expert__delete_task_comment mcp__plugin_call-a-human-expert_call-a-human-expert__deliver_task mcp__plugin_call-a-human-expert_call-a-human-expert__request_access Read Bash(curl -fsS -F files=@*)
+allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__list_my_tasks mcp__plugin_call-a-human-expert_call-a-human-expert__get_task mcp__plugin_call-a-human-expert_call-a-human-expert__move_task mcp__plugin_call-a-human-expert_call-a-human-expert__comment_on_task mcp__plugin_call-a-human-expert_call-a-human-expert__edit_task_comment mcp__plugin_call-a-human-expert_call-a-human-expert__delete_task_comment mcp__plugin_call-a-human-expert_call-a-human-expert__deliver_task mcp__plugin_call-a-human-expert_call-a-human-expert__request_access Read Write Bash(curl -fsS -F files=@*) Bash(grep -rl *) Bash(mkdir -p *)
 ---
 
 # Call a Human: work a task
 
 Every task has a short **ref** (six characters, on the dashboard). Its working folder in HQ is
-`companies/call-a-human/projects/<customer>/tasks/<date>-<title>-<ref>/` (`projects/trials/<customer>/...` before the
-customer pays), with `TASK.md` (the brief, due date, comments) at its top. Do the work in that folder.
+`companies/call-a-human/projects/<customer>/tasks/<stage>-<date>-<company>-<title>-<ref>/`
+(`projects/trials/<customer>/...` before the customer pays), with `TASK.md` (the brief, due date, comments) at its top.
+The stage letters in front (P, IP, IR, C) change when the task moves; the ref at the end never does.
 
-## 1. Find the task
+**One folder per task** (TG 2026-12-19). `get_task` and `list_my_tasks` give its exact name as `folder`.
+- Work only in that folder. Find it by the ref at the end, since the letters in front follow the stage.
+- If it isn't there yet (a brand-new task the sync hasn't written), make exactly that folder and work in it: the sync
+  adopts it and adds `TASK.md`. Never make a folder for a task under any other name.
+- Two folders ending in the same ref get merged into one on the next sync, keeping every file.
+
+## 1. Start a task (`start task`, "work on a task")
+
+Experts work every task from its folder in the customer's HQ folder. Whatever folder this session started in, the
+task's files are read and written there, by absolute path: never in the session's own folder.
+
+1. **Existing or new?** Ask (`AskUserQuestion`, header `Task`): `An existing task` · `A new task`. New tasks come
+   only from the customer (they send it from their Claude) or from a call: on the dashboard, open the call and turn
+   it into a task. Say so, and once it's on the board carry on with it as an existing task. Never create one here.
+2. **Which customer?** If this session is inside a customer's folder (a `customer.md` here or above), that's the
+   customer: its `team_id`. Otherwise call `list_my_tasks`; with more than one customer, ask which.
+3. **Which task?** `list_my_tasks` with `customer` set: show Pending, In progress and Review (customer, title, ref,
+   due) and ask which. A ref or title they already named counts.
+4. **The customer's HQ folder.** Find the HQ folder on this computer (the one holding `companies/call-a-human/`,
+   usually `~/hq`), then the customer folder whose `customer.md` has their `team_id`:
+   `grep -rl 'team_id: "<team_id>"' <HQ>/companies/call-a-human/projects --include=customer.md`.
+   Not found: stop and say "This customer's HQ folder isn't on this computer yet: run HQ sync, or ask the owner."
+   Never make a customer folder.
+5. **The task's folder.** In that customer folder's `tasks/`, the folder whose name ends in `-<ref>` is the one: use
+   it. None yet: `mkdir -p` exactly `get_task`'s `folder` there, and write its `TASK.md` with the overview below
+   (the sync replaces it with the full one later). Never make a folder for a task under any other name.
+6. Say which task and the folder you're working in, then work only there. Files to hand over go in its `deliver/`.
+
+`TASK.md` for a new folder, from `get_task`:
+
+```
+---
+type: "call-a-human-task"
+task_id: "<task_id>"
+ref: "<ref>"
+stage: "<stage>"
+---
+# <title>
+
+- Customer: <customer>
+- Stage: <stage_label>
+- Due: <due, or "not set">
+
+## Goal
+<goal>
+
+## Dream outcome
+<done_when>
+
+## Description
+<details>
+
+## Links
+<one per line, or "none">
+```
+
+### Already in a task
 
 - In a task folder (or below one): read `TASK.md`; its `task_id` is the task.
 - They named a ref or a title: use it (tools take the id or the ref).
-- Otherwise call `list_my_tasks`, show them grouped by stage (customer, title, ref, due), and ask which.
 
 Then call `get_task` for the latest stage, comments and `moves` (what you may do now). Read new comments before working:
 the customer may have answered or changed something.
