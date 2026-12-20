@@ -38,8 +38,14 @@ task's files are read and written there, by absolute path: never in the session'
 5. **The task's folder.** In that customer folder's `tasks/`, the folder whose name ends in `-<ref>` is the one: use
    it. None yet: `mkdir -p` exactly `get_task`'s `folder` there, and write its `TASK.md` with the overview below
    (the sync replaces it with the full one later). Never make a folder for a task under any other name.
-6. Say which task and the folder you're working in, then work only there. Files to hand over go in its `deliver/`.
-7. **Started somewhere else?** If this session didn't open inside the customer's folder, add one line: next time, open
+6. **Name the session after the task.** With the Write tool, write one line, `<customer> · <task title>` (the
+   customer's short name; 60 characters at most, cut the title with `…`), to
+   `${CLAUDE_PLUGIN_DATA}/session-titles/${CLAUDE_SESSION_ID}.txt`. The session takes that name at the next message
+   (the plugin's hook reads it), so the expert's session list stays organized. If a tool that sets this session's
+   title is available (in the Claude app), call it with the same name too. Once per task; skip it when it's already
+   named for this task.
+7. Say which task and the folder you're working in, then work only there. Files to hand over go in its `deliver/`.
+8. **Started somewhere else?** If this session didn't open inside the customer's folder, add one line: next time, open
    Claude in their folder (`<customer folder>`): in the Claude app pick that folder, or in a terminal
    `cd "<customer folder>" && claude`. Sessions opened there start on that customer's open tasks. Say it once per
    session, not on every task.
