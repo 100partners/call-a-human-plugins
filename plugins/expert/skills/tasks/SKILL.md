@@ -39,6 +39,10 @@ task's files are read and written there, by absolute path: never in the session'
    it. None yet: `mkdir -p` exactly `get_task`'s `folder` there, and write its `TASK.md` with the overview below
    (the sync replaces it with the full one later). Never make a folder for a task under any other name.
 6. Say which task and the folder you're working in, then work only there. Files to hand over go in its `deliver/`.
+7. **Started somewhere else?** If this session didn't open inside the customer's folder, add one line: next time, open
+   Claude in their folder (`<customer folder>`): in the Claude app pick that folder, or in a terminal
+   `cd "<customer folder>" && claude`. Sessions opened there start on that customer's open tasks. Say it once per
+   session, not on every task.
 
 `TASK.md` for a new folder, from `get_task`:
 

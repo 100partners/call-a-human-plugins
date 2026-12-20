@@ -117,7 +117,10 @@ one line, then call `get_access_setup` and walk through what's in `missing`, one
    `update_my_profile` (`github_username`). Skip if they don't use GitHub.
 
 Don't block on a step they can't do right now: say what's left and that `/call-a-human-expert:start access` picks
-it up later. When `missing` is empty: "You're all set up." Then follow `call-a-human-expert:take-calls` with the
+it up later. When `missing` is empty: "You're all set up." Add how the work happens (TG 2026-12-19): "Each customer
+you work with gets a folder in HQ, under companies/call-a-human/projects/. To work on their tasks, open Claude in that
+folder and type /call-a-human-expert:start task: it opens the task's own folder, and everything for it stays there."
+Then follow `call-a-human-expert:take-calls` with the
 Skill tool. If you cannot, tell them to type `/call-a-human-expert:start`.
 
 The full guide: `/call-a-human-expert:start access`.
