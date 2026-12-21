@@ -72,7 +72,8 @@ in this order:
 
 `/call-a-human` · about you
 
-Tell us about you in one go. Easiest is to talk it through: use dictation (on a Mac, press the mic key or Fn twice)
+Tell us about you in one go. Easiest is to talk it through with a dictation app like [Wispr Flow](https://ref.wisprflow.ai/tg) (or your
+computer's own: on a Mac, press the mic key or Fn twice)
 and answer in any order.
 
 1. What's your first name and role?
@@ -128,8 +129,8 @@ message (TG 2026-12-21), numbered, with only the open questions:
 
 `/call-a-human` · new call
 
-Tell us about the call in one go. Easiest is to talk it through: use dictation (on a Mac, press the mic key or Fn
-twice) and answer in any order.
+Tell us about the call in one go. Easiest is to talk it through with a dictation app like [Wispr Flow](https://ref.wisprflow.ai/tg) (or your
+computer's own: on a Mac, press the mic key or Fn twice) and answer in any order.
 
 1. What do you want help with on the call?
 2. Where are you now? What you've tried, and where you're stuck.

@@ -46,7 +46,8 @@ Then one message, with only the questions still open, numbered, in this order:
 
 `/call-a-human` · new task
 
-Tell us about it in one go. Easiest is to talk it through: use dictation (on a Mac, press the mic key or Fn twice)
+Tell us about it in one go. Easiest is to talk it through with a dictation app like [Wispr Flow](https://ref.wisprflow.ai/tg) (or your
+computer's own: on a Mac, press the mic key or Fn twice)
 and answer as many as you can, in any order. Skip what doesn't apply.
 
 **About you** (only when `profile_missing` is not empty: its open questions from new-call 1b)
