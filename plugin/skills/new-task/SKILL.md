@@ -19,9 +19,9 @@ What the person typed after the command, if anything, is the start of the task, 
 
 The person may be new to this. Plain words. Never show tool names or JSON.
 
-Ask everything at once, then follow up one thing at a time (TG 2026-12-21): one message with every question that
-is still open, so they can talk it all through in one go, then a short follow-up only for what is needed and still
-missing.
+Ask everything at once, then review and follow up one thing at a time (TG 2026-12-21): one message with every
+question that is still open, so they can hit record and talk it all through in one go. Then a quick QA review of
+their answer, with a few short follow-ups only where the expert team would be missing something, before the card.
 
 When `AskUserQuestion` is in your tool list, use it for the yes at the end (step 2). Everything else is a
 typed answer.
@@ -77,19 +77,37 @@ answered too.
   task once it's past due). "Next Friday" and the like: take the nearest one and show it with its weekday on the
   card ("Fri 25 Dec"), so they catch it there. Don't ask about it.
 - 7 → `tools`, one entry per tool they name: `name` as they say it ("Webflow", "HubSpot", "our WordPress site"),
-  `kind` (`login` for a website or app login, `api_key`, `mcp` for a connector, or `seat` for GitHub, Stripe,
-  Google Cloud, Cloudflare, Vercel or HubSpot) and `why` (what the expert needs it for, in their words). Only tools
+  `kind` (`seat` for GitHub, Stripe, Google Cloud, Cloudflare, Vercel or HubSpot, `api_key`, `mcp` for a connector,
+  and `login` for anything else: a website or app login such as Webflow or WordPress) and `why` (what the expert needs it for, in their words). Only tools
   they named. Names only: never ask for a password or key.
 
 A spoken answer runs together: split it by meaning, not by the numbers they said or didn't say. One sentence can
 answer two questions.
 
-### Follow up on what's missing, one at a time
+### QA review: set it up for success (TG 2026-12-21)
 
-Only `title`, `goal` and `done_when` are needed (each at least a full sentence for `goal` and `done_when`), and the
-basics under **About you**. For each one still missing or too thin to act on, ask one short question per message,
-in plain words, and wait: "What's it for, and who will use it?", "What would make this an 11 out of 10?". Never
-follow up on 4 to 7: a skipped one stays out.
+Before the card, read the answer as the expert who will pick this task up tomorrow with nothing else to go on, and
+check it in this order:
+
+1. **Needed.** `title`, `goal` and `done_when` are there, each a full sentence, and the basics under **About you**.
+2. **Clear to start.** The expert knows what to make and where it goes: which site, tool or account it lives in;
+   what exists today (a page, a draft, a doc) and whether to change it or start fresh; who it's for.
+3. **Clear when it's done.** Success is something the expert can check: a thing delivered, a number, a "looks like
+   X". "Make it good" is not.
+4. **Fits.** One task the team can finish and send back. A wish list of several jobs: ask which one comes first (the
+   rest can be the next tasks in the queue).
+5. **Examples.** Design, writing or a page with no example or reference: ask for one ("A page or brand you'd like it
+   to feel like?").
+6. **Skipped questions.** A skipped 4 to 7 matters only through checks 2 to 5 (a website change with no platform
+   named is a check 2 gap: "Is the site on Webflow, WordPress...?"). Otherwise it stays out.
+
+**Nothing turned up: no questions, go straight to the card.** A full answer gets none.
+
+Otherwise ask what the review turned up, **one short question per message**, most important first, and wait for each
+answer. At most three in all (the **About you** basics don't count): the person already talked it through, so each question must earn its place. Needed
+items (check 1) are always asked; the rest only when the gap would slow the expert down. Each can be skipped ("skip"
+moves on). Say why in a few words when it isn't obvious ("so the expert knows where to build it"). Sort each answer
+into the form like the first one: a link goes in `links`, a tool in `tools`, the rest in `details`.
 
 Never ask for passwords, keys or secrets. The tools in 7 are checked when the task is sent: anything the team
 hasn't shared yet gets a secure page, so don't collect access here. If the person pastes a key, password or token
