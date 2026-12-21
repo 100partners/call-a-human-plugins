@@ -67,16 +67,26 @@ Only when `profile_missing` from `get_account` is not empty. The expert joins kn
 person, so get the basics first. First read the README, package files and git remote to pre-fill what the project
 plainly shows (never `.env` or key files), and the email's domain for the company website.
 
-Ask what is still missing ONE question at a time (TG 2026-12-19): one short question per message, wait for the
-answer, then the next. Each can be skipped ("skip" moves on). In this order:
+Ask everything still missing in ONE message (TG 2026-12-21: all at once, so they can talk it through), numbered,
+in this order:
 
-1. "What's your first name and role?"
-2. "What's your company and its website?"
-3. "What do you want help with? Your goals for Call a Human, and what you're building now."
-4. "What's your tech stack? The tools, languages and AI tools you use most (Claude Code, Cursor, n8n, Zapier...)"
+`/call-a-human` · about you
+
+Tell us about you in one go. Easiest is to talk it through: use dictation (on a Mac, press the mic key or Fn twice)
+and answer in any order.
+
+1. What's your first name and role?
+2. What's your company and its website?
+3. What do you want help with? Your goals for Call a Human, and what you're building now.
+4. What's your tech stack? The tools, languages and AI tools you use most (Claude Code, Cursor, n8n, Zapier...)
 
 Leave out a question the profile or project already answers, and say once what you pre-filled ("From the README:
-a Next.js app on Cloudflare."). After the last answer, show the card. Then show the card and ask once:
+a Next.js app on Cloudflare."). When step 2's call questions are also open, put them in the same message under
+**The call** (see 2), so there is one message to answer, not two.
+
+A spoken answer runs together: split it by meaning. Then follow up only on what is still missing, one short
+question per message: the first name, the company or the website. Never follow up on goals or tech stack: a skipped
+one stays out. Then show the card and ask once:
 
 `/call-a-human` · profile
 
@@ -113,12 +123,28 @@ Call `get_first_call_ideas`. It reads their company website and writes three req
 If what they want is work done for them (build it, set it up, write it) rather than a conversation, offer once:
 "Want the team to do this for you as a task instead?" On yes, follow `call-a-human:new-task`.
 
-Work out what they need from what they typed and this session. If it is not clear, ask one line: "What do you
-want help with?" The basics (name, role, company, goals, tech stack) come from 1b, never here.
+Work out what they need from what they typed and this session. When something is still open, ask it all in one
+message (TG 2026-12-21), numbered, with only the open questions:
+
+`/call-a-human` · new call
+
+Tell us about the call in one go. Easiest is to talk it through: use dictation (on a Mac, press the mic key or Fn
+twice) and answer in any order.
+
+1. What do you want help with on the call?
+2. Where are you now? What you've tried, and where you're stuck.
+3. What would make the call a win?
+
+When 1b's questions are open too, they go at the top of this same message under **About you**. Only 1 is needed:
+when it is still missing or too vague to send, ask it alone, one line. Never follow up on 2 or 3. The basics (name,
+role, company, goals, tech stack) come from 1b, never here.
 
 Write the request for an expert reading on a phone: the question first, two or three sentences of background,
 what a good call ends with. Under 100 words. End it with a line built from the profile:
 `From {name}, {role} at {company} ({website}). Tools: {up to five}.` (leave out what is missing).
+
+When you asked **About you** in the same message, show the profile card from 1b first, in this message, and the
+picker below covers both: on Send, `save_profile` as 1b says, then `create_ticket`.
 
 `/call-a-human` · request
 

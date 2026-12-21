@@ -4,7 +4,7 @@
       "type": "http",
       "url": "https://callahuman.co/mcp",
       "headers": {
-        "X-CAH-Plugin": "2.13.0"
+        "X-CAH-Plugin": "2.14.0"
       }
     }
   }

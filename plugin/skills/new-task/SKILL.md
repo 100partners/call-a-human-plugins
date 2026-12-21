@@ -17,8 +17,11 @@ What the person typed after the command, if anything, is the start of the task, 
 
 ## How to talk
 
-The person may be new to this. One short question per message, in plain words. No lists of everything you
-need up front. Never show tool names or JSON.
+The person may be new to this. Plain words. Never show tool names or JSON.
+
+Ask everything at once, then follow up one thing at a time (TG 2026-12-21): one message with every question that
+is still open, so they can talk it all through in one go, then a short follow-up only for what is needed and still
+missing.
 
 When `AskUserQuestion` is in your tool list, use it for the yes at the end (step 2). Everything else is a
 typed answer.
@@ -30,37 +33,72 @@ word for word (it has the link to start the plan, or, before the free first call
 offers it) and stop. TG 2026-12-19: call first, then task. Ask nothing about the task.
 A status question ("what's going on with my tasks") is fine without a plan: go to "Check on work".
 
-When `profile_missing` is not empty, the expert doing the task would start blind: get the
-basics first, exactly as `call-a-human:new-call` step 1b says (one message, then the profile card and `Save`),
-then come back here.
+When `profile_missing` is not empty, the expert doing the task would start blind: the missing basics go at the top
+of the step 1 message, under **About you**, with the questions `call-a-human:new-call` step 1b lists (pre-filled from
+the project the same way). Nothing about them is asked separately.
 
-## 1. Fill the form, one question at a time
+## 1. Ask everything at once
 
-The form has seven questions. Ask only what the person has not already said (in what they typed, or earlier in
-this session). Read the project's README or CLAUDE.md first when it helps you ask a sharper question, but the
-answers are the person's own words: never invent them.
+Before asking, take what the person already said (in what they typed, or earlier in this session) and read the
+project's README or CLAUDE.md when it helps. The answers are the person's own words: never invent them.
 
-1. "What do you need done? One line is fine." → `title` (a short line; tidy it, keep their meaning)
-2. "What's it for, and who will use it?" → `goal`
-3. "What does success, or 11 out of 10, look like for this task?" → `done_when`
-4. "Anything the team should know? What you have today, tools, access. Say skip if not." → `details`
-5. "Any links? A short video walking through it helps most (we recommend [Supercut](https://go.supercut.ai/tg)), plus
-   docs, files or examples. Say skip if not." → `links` (a list of addresses). Files can be added on the task's
-   page after it's sent.
-6. "When do you need it? Say skip if there's no rush." → `due` (send a date as YYYY-MM-DD when they give one, e.g. "Friday" → that Friday's date: the board flags the task once it's past due)
-7. "Which of your tools will this touch? For example your website, email software or CRM. Say skip if none." →
-   `tools`, one entry per tool they name: `name` as they say it ("Webflow", "HubSpot", "our WordPress site"), `kind`
-   (`login` for a website or app login, `api_key`, `mcp` for a connector, or `seat` for GitHub, Stripe, Google Cloud,
-   Cloudflare, Vercel or HubSpot) and `why` (what the expert needs it for, in their words). Suggest the obvious ones
-   from the task ("A landing page: is the site on Webflow, WordPress...?"), but only list tools they confirm. Names
-   only: never ask for a password or key.
+Then one message, with only the questions still open, numbered, in this order:
 
-An answer too thin to act on (under a sentence for 2 or 3): ask one follow-up, once. Never ask for passwords,
-keys or secrets. The tools in 7 are checked when the task is sent: anything the team hasn't shared yet gets a
-secure page, so don't collect access here. If the person pastes a key, password or token here anyway, don't repeat
-it or put it in the task: tell them to change it and share the new one with `share_access`.
+`/call-a-human` · new task
+
+Tell us about it in one go. Easiest is to talk it through: use dictation (on a Mac, press the mic key or Fn twice)
+and answer as many as you can, in any order. Skip what doesn't apply.
+
+**About you** (only when `profile_missing` is not empty: its open questions from new-call 1b)
+
+**The task**
+1. What do you need done?
+2. What's it for, and who will use it?
+3. What does success, or 11 out of 10, look like?
+4. Anything the team should know? What you have today, tools, access.
+5. Any links? A short video walking through it helps most (we recommend [Supercut](https://go.supercut.ai/tg)),
+   plus docs, files or examples.
+6. When do you need it?
+7. Which of your tools will this touch? For example your website, email software or CRM.
+
+Then wait. Ask this message once per task: after their answer, go to the follow-up below, never back to the list.
+When 1 to 3 were already answered before you asked anything, ask only 4 to 7 the same way in one message ("Got it.
+Anything else the team should know? Answer any of these, or say send."), or go straight to step 2 when those are
+answered too.
+
+### Sort the answer into the form
+
+- 1 → `title` (a short line; tidy it, keep their meaning)
+- 2 → `goal`
+- 3 → `done_when`
+- 4 → `details`
+- 5 → `links` (a list of addresses). Files can be added on the task's page after it's sent.
+- 6 → `due` (send a date as YYYY-MM-DD when they give one, e.g. "Friday" → that Friday's date: the board flags the
+  task once it's past due). "Next Friday" and the like: take the nearest one and show it with its weekday on the
+  card ("Fri 25 Dec"), so they catch it there. Don't ask about it.
+- 7 → `tools`, one entry per tool they name: `name` as they say it ("Webflow", "HubSpot", "our WordPress site"),
+  `kind` (`login` for a website or app login, `api_key`, `mcp` for a connector, or `seat` for GitHub, Stripe,
+  Google Cloud, Cloudflare, Vercel or HubSpot) and `why` (what the expert needs it for, in their words). Only tools
+  they named. Names only: never ask for a password or key.
+
+A spoken answer runs together: split it by meaning, not by the numbers they said or didn't say. One sentence can
+answer two questions.
+
+### Follow up on what's missing, one at a time
+
+Only `title`, `goal` and `done_when` are needed (each at least a full sentence for `goal` and `done_when`), and the
+basics under **About you**. For each one still missing or too thin to act on, ask one short question per message,
+in plain words, and wait: "What's it for, and who will use it?", "What would make this an 11 out of 10?". Never
+follow up on 4 to 7: a skipped one stays out.
+
+Never ask for passwords, keys or secrets. The tools in 7 are checked when the task is sent: anything the team
+hasn't shared yet gets a secure page, so don't collect access here. If the person pastes a key, password or token
+anyway, don't repeat it or put it in the task: tell them to change it and share the new one with `share_access`.
 
 ## 2. Show it and ask
+
+When you asked **About you**, show the profile card from new-call 1b first, in the same message, and the one picker
+below covers both: on Send, `save_profile` as 1b says, then `create_task`.
 
 `/call-a-human` · new task
 
@@ -70,7 +108,7 @@ it or put it in the task: tell them to change it and share the new one with `sha
 - **Success (11/10):** {done_when}
 - **Background:** {details}
 - **Links:** {links}
-- **Needed by:** {due}
+- **Needed by:** {due, with its weekday}
 - **Tools:** {tool names}
 
 (Leave out a line they skipped.) Then: "The Call a Human team does this and sends it back for your review. One
