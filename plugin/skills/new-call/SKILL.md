@@ -132,16 +132,16 @@ message (TG 2026-12-21), numbered, with only the open questions:
 Tell us about the call in one go. Easiest is to talk it through with a dictation app like [Wispr Flow](https://ref.wisprflow.ai/tg) (or your
 computer's own: on a Mac, press the mic key or Fn twice) and answer in any order.
 
-1. What do you want help with on the call?
-2. Where are you now? What you've tried, and where you're stuck.
-3. What would make the call a win?
+1. What would you like to discuss?
+2. What would make this call an 11 out of 10 win?
 
 When 1b's questions are open too, they go at the top of this same message under **About you**. Only 1 is needed:
-when it is still missing or too vague to send, ask it alone, one line. Never follow up on 2 or 3. The basics (name,
+when it is still missing or too vague to send, ask it alone, one line. Never follow up on 2 (TG 2026-12-21: two
+questions, kept simple). The basics (name,
 role, company, goals, tech stack) come from 1b, never here.
 
-Write the request for an expert reading on a phone: the question first, two or three sentences of background,
-what a good call ends with. Under 100 words. End it with a line built from the profile:
+Write the request for an expert reading on a phone: what they want to discuss first, any background they gave (never
+invented), then what would make it an 11 out of 10 call. Under 100 words. End it with a line built from the profile:
 `From {name}, {role} at {company} ({website}). Tools: {up to five}.` (leave out what is missing).
 
 When you asked **About you** in the same message, show the profile card from 1b first, in this message, and the
