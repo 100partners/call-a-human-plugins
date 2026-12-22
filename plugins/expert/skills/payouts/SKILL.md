@@ -8,7 +8,7 @@ allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__get_my_pay
 # Call a Human: payouts
 
 Call `get_my_pay` (from the `call-a-human-expert` connection). Show it short, money in dollars, never hours,
-minutes or calls (TG 2026-12-17: pay is flat, per customer):
+minutes or calls:
 
 `/call-a-human-expert` · payouts
 

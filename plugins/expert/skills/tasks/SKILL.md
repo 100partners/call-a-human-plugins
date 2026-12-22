@@ -12,7 +12,7 @@ Every task has a short **ref** (six characters, on the dashboard). Its working f
 (`projects/trials/<customer>/...` before the customer pays), with `TASK.md` (the brief, due date, comments) at its top.
 The stage letters in front (P, IP, IR, C) change when the task moves; the ref at the end never does.
 
-**One folder per task** (TG 2026-12-19). `get_task` and `list_my_tasks` give its exact name as `folder`.
+**One folder per task**. `get_task` and `list_my_tasks` give its exact name as `folder`.
 - Work only in that folder. Find it by the ref at the end, since the letters in front follow the stage.
 - If it isn't there yet (a brand-new task the sync hasn't written), make exactly that folder and work in it: the sync
   adopts it and adds `TASK.md`. Never make a folder for a task under any other name.
@@ -116,7 +116,7 @@ expert's yes to the why). Never ask for a value in a comment or in chat.
 
 ## 3. Deliver
 
-Rules (TG 2026-12-19):
+Rules:
 - **Nothing goes live before the customer approves.** Deliver the files themselves (the HTML, the CSV, the doc), never a
   published page, a deploy or a change to the customer's live site or accounts. Going live is a step after approval.
 - **One delivery is one `deliver_task` call.** Don't comment first, don't start or move the task yourself: it posts

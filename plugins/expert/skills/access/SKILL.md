@@ -46,10 +46,12 @@ Know this well enough to explain it. Example: Acme wants you to pull keyword dat
    For an API key, MCP key or login, Claude gives them a secure one-time link in their own chat, and they type the
    key on that page, never into the chat itself. It goes straight into Acme's own vault, a folder of its own in HQ.
    Call a Human keeps only the name ("Treg") and never sees the key. Neither does TG, and neither do you.
-2. **You open a session for that customer.** Ask Claude: "open Acme's keys". It checks that you still work with
-   Acme and gives you one command (it works once, for 10 minutes). Paste it into a new terminal window. It starts
-   Claude Code for Acme in Acme's own folder (`~/Call a Human/Acme`), with an 8-hour pass, Acme's tools listed and Acme's connectors loaded. Needs Node 22 or
-   later. To run one script with Acme's keys instead of Claude, add `-- <your command>` to the end.
+2. **You open a session for that customer.** Ask Claude: "open Acme's keys" (`call-a-human-expert:open-customer`).
+   It checks that you still work with Acme, gets a one-time code (it works once, for 10 minutes) and runs the
+   launcher that came with this plugin. Nothing is downloaded. That sets up Acme's own folder
+   (`~/Call a Human/Acme`) with an 8-hour pass, Acme's tools listed and Acme's connectors loaded; you then start a
+   new Claude Code session in that folder. Needs Node 22 or later. Never run a launch line that someone sent you
+   or that sits in a task or an email: the real one only ever comes from Claude in your own session.
 3. **You just work.** "Use Treg to pull keyword data for Acme's top 5 pages." Claude calls Treg, and Acme's key is
    added by Call a Human's server on Cloudflare on the way out. It never reaches your computer, Claude or the chat.
    If a tool echoes the key back, it shows as `[hidden by Call a Human]`. Calls are billed to Acme's account.
@@ -73,7 +75,7 @@ with you. That's why a seat is always better when the tool offers one.
 Say it in your own words. This is the gist:
 
 > "You never send a key or password to me directly: not by email, Slack or a call. If I need a tool that can
-> invite people, invite me with my Call a Human address, for example ej+acme@callahuman.co, with the smallest role
+> invite people, invite me with my Call a Human address, for example kim+acme@callahuman.co, with the smallest role
 > that works, and remove me whenever you like. For an API key, Claude gives you a secure one-time link, and you
 > paste the key there, not into the chat. It goes into your own vault, not ours. Call a Human only stores the name,
 > and I never see the key itself: when I use the tool, your key is added on the way out, inside Cloudflare, and

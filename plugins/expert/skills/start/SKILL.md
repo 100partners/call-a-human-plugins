@@ -11,8 +11,7 @@ One command for everything an expert does. Read what the person typed after `/ca
 
 ## With nothing typed: the menu
 
-Call `get_account` (it checks the connection), then show a card and a picker in one message (TG 2026-12-17: ready
-to click):
+Call `get_account` (it checks the connection), then show a card and a picker in one message:
 
 `/call-a-human-expert` · {their first name}
 
@@ -40,6 +39,7 @@ Match the request and follow that skill's instructions with the Skill tool, pass
 | `Start a task`, `task`, work on a task, their tasks, start a task, deliver, hand in, send for review, "I'm done", ask the customer about a task, a task ref | `call-a-human-expert:tasks` |
 | tag in, tag team, bring a teammate onto a task, get help from another expert, tag-ins, an invite to help, the team, teammates, call a teammate | `call-a-human-expert:tag-team` |
 | their customers, a customer's open tasks | `call-a-human-expert:customers` |
+| open a customer's keys, tools, connectors or session ("open Acme's keys") | `call-a-human-expert:open-customer` |
 | access to a customer's tool, key, login or MCP; their callahuman.co address; where keys are kept | `call-a-human-expert:access` |
 | pay, payouts, earnings | `call-a-human-expert:payouts` |
 | profile, bio, photo, links | `call-a-human-expert:profile` |

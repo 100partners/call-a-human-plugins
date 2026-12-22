@@ -46,7 +46,7 @@ One short message, from `welcome` (never from memory):
 
 Go through `questions` step by step (About you, What you're great at, Where are you based?, How you'll be paid). Per step:
 
-1. One question per message (TG 2026-12-17: one thing at a time). Never two questions in one message. Where
+1. One question per message. Never two questions in one message. Where
    `answers` already has something, ask for a quick yes on it instead ("Your LinkedIn: {url}. Right?"). Optional
    ones (X, website, photo link) say "or skip".
 2. Save each answer with `save_onboarding_answers` as soon as they give it, then ask the next one.
@@ -117,7 +117,7 @@ one line, then call `get_access_setup` and walk through what's in `missing`, one
    `update_my_profile` (`github_username`). Skip if they don't use GitHub.
 
 Don't block on a step they can't do right now: say what's left and that `/call-a-human-expert:start access` picks
-it up later. When `missing` is empty: "You're all set up." Add how the work happens (TG 2026-12-19): "Each customer
+it up later. When `missing` is empty: "You're all set up." Add how the work happens: "Each customer
 you work with gets a folder in HQ, under companies/call-a-human/projects/. To work on their tasks, open Claude in that
 folder and type /call-a-human-expert:start task: it opens the task's own folder, and everything for it stays there."
 Then follow `call-a-human-expert:take-calls` with the

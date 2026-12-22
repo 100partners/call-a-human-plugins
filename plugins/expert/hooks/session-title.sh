@@ -1,5 +1,5 @@
 #!/bin/sh
-# Names the session after the task picked in it (TG 2026-12-20: keeps an expert's sessions organized).
+# Names the session after the task picked in it.
 # The tasks skill writes the title to <plugin data>/session-titles/<session id>.txt when a task is picked; on the
 # next prompt this hook hands it to Claude Code as the session title, once, then removes the file. Anything
 # missing or unreadable: it does nothing.

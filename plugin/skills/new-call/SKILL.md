@@ -67,7 +67,7 @@ Only when `profile_missing` from `get_account` is not empty. The expert joins kn
 person, so get the basics first. First read the README, package files and git remote to pre-fill what the project
 plainly shows (never `.env` or key files), and the email's domain for the company website.
 
-Ask everything still missing in ONE message (TG 2026-12-21: all at once, so they can talk it through), numbered,
+Ask everything still missing in ONE message, numbered,
 in this order:
 
 `/call-a-human` · about you
@@ -125,7 +125,7 @@ If what they want is work done for them (build it, set it up, write it) rather t
 "Want the team to do this for you as a task instead?" On yes, follow `call-a-human:new-task`.
 
 Work out what they need from what they typed and this session. When something is still open, ask it all in one
-message (TG 2026-12-21), numbered, with only the open questions:
+message, numbered, with only the open questions:
 
 `/call-a-human` · new call
 
@@ -136,8 +136,7 @@ computer's own: on a Mac, press the mic key or Fn twice) and answer in any order
 2. What would make this call an 11 out of 10 win?
 
 When 1b's questions are open too, they go at the top of this same message under **About you**. Only 1 is needed:
-when it is still missing or too vague to send, ask it alone, one line. Never follow up on 2 (TG 2026-12-21: two
-questions, kept simple). The basics (name,
+when it is still missing or too vague to send, ask it alone, one line. Never follow up on 2. The basics (name,
 role, company, goals, tech stack) come from 1b, never here.
 
 Write the request for an expert reading on a phone: what they want to discuss first, any background they gave (never
@@ -172,8 +171,7 @@ One line: "Looking for an expert. Usually 2–3 minutes. Say cancel to stop." Wh
 `your_expert`, say instead: "Sent to {your_expert}. Say cancel to stop."
 
 Then call `wait_for_expert` with the `ticket_id`, again and again. It waits on the server and comes back the moment
-something changes, so never sleep between calls. Say nothing between calls except what follows (TG 2026-12-20:
-what the chat says when nobody answers). Each line once.
+something changes, so never sleep between calls. Say nothing between calls except what follows. Each line once.
 
 - About 1 minute in, still searching: "Still looking. Experts usually pick up in 2–3 minutes." With `own_expert`:
   "Still waiting for {own_expert}."
@@ -186,8 +184,7 @@ what the chat says when nobody answers). Each line once.
 ### Your expert hasn't picked up
 
 Only their own expert sees the call so far: nobody else does until the person chooses. One line,
-"{own_expert} hasn't picked up yet.", then the picker, these four options in this order and no others (TG
-2026-12-20): header `Expert`, question "What should I do with your call request?", options `Try another expert`
+"{own_expert} hasn't picked up yet.", then the picker, these four options in this order and no others: header `Expert`, question "What should I do with your call request?", options `Try another expert`
 ("The first expert free takes the call"), `Cancel & send a task` ("The team does it and sends it back for
 review"), `Cancel & message {own_expert}` ("They get it and reply by email") and `Keep waiting` ("Keep it with
 {own_expert} a bit longer"). Typed: **another**, **task**, **message** or **wait**?
@@ -200,7 +197,7 @@ review"), `Cancel & message {own_expert}` ("They get it and reply by email") and
 
 ### Leave a message
 
-In this order (TG 2026-12-20). Never cancel or send anything until step 4.
+In this order. Never cancel or send anything until step 4.
 
 1. Ask for the message first, in plain text so they can type it: "What would you like to send {own_expert}? We'll
    notify them." Wait for their words. When their call request already says it, offer that as the message too.
@@ -211,7 +208,7 @@ In this order (TG 2026-12-20). Never cancel or send anything until step 4.
    it to {own_expert} as a message?", options `Comment on the task` ("It stays with the task, and {own_expert} is
    notified") and `Message {own_expert}` ("Straight to them by email").
 4. `leave_message` with the message, the `ticket_id`, and the `task_id` only when they chose Comment on the task.
-   Say its `message` in one line, e.g. "Sent. Tyler G. has it and will reply by email."
+   Say its `message` in one line, e.g. "Sent. Kim L. has it and will reply by email."
 
 Never stop at a missing tool. If `leave_message` or `try_another_expert` is not in your tool list (a session opened
 before an update), do this instead and don't mention it: a message about a task goes on that task with
@@ -243,11 +240,11 @@ it fits), then the picker: header `Busy`, options `Hand over a task` ("The team 
 
 ## 4. Expert
 
-Name the expert as first name and last initial only ("Tyler G."), everywhere in this step: the cards, the
+Name the expert as first name and last initial only ("Kim L."), everywhere in this step: the cards, the
 picker and the lines after.
 
 **The first call** (`get_minutes` says it is the team's free first call): they don't know anyone yet, so keep it
-to a yes or no, with no other expert to look for (TG 2026-12-19). One line and the picker, in the same message:
+to a yes or no, with no other expert to look for. One line and the picker, in the same message:
 
 "You've been matched with our expert, **{First L.}**."
 
@@ -296,7 +293,7 @@ then say "The recap is being written. It's emailed to you too. Ask me for it any
 
 Then `get_account` again, and one picker: header `Next`, question "What next?", options:
 - `Hand over your free task` ("Up to an hour of work, sent back for your review"), first, when
-  `team.free_task_available` and `team.can_start_task` (TG 2026-12-19: call first, then the free task): follow
+  `team.free_task_available` and `team.can_start_task`: follow
   `call-a-human:new-task`, with what the call turned up as the first answer when it fits.
 - `Do 1` (or the most useful step): do only that. Read first, say what you will change before you change it.
 - `Open dashboard` ("Your calls, tasks and team on one page"), always on their first call; otherwise when there is room.

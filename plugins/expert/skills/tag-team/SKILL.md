@@ -7,12 +7,12 @@ allowed-tools: mcp__plugin_call-a-human-expert_call-a-human-expert__list_my_task
 
 # Call a Human: tag team
 
-We're one team (TG 2026-12-20). When a task needs help, ask in the HQ team chat first. Once a teammate says they can
+We're one team. When a task needs help, ask in the HQ team chat first. Once a teammate says they can
 help, tag them in here: they become a **guest expert** on that one task. They see it on their dashboard (only that
 task of that customer), can see all its work, comment, ask the customer and deliver, and get that task's HQ folder on
 the next sync (within the hour). They stay on it after it's done.
 
-## 1. Tag a teammate in (`tag in`, "bring EJ in on this")
+## 1. Tag a teammate in (`tag in`, "bring Kim in on this")
 
 Only the expert on the task or the customer's own expert can tag someone in (a guest can't). One step at a time,
 each with `AskUserQuestion`:
@@ -37,7 +37,7 @@ each with `AskUserQuestion`:
 
 `list_my_tasks` shows `tag_ins_waiting` too: when it's above 0, mention it once.
 
-## 3. Call a teammate (`call EJ`)
+## 3. Call a teammate (`call Kim`)
 
 For a teammate you share an open task with (its expert, a guest, or the customer's own expert). Anyone else: tag
 them in first, or ask in the team chat. TG: use `call_tg`.

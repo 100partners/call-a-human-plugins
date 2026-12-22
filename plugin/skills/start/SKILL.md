@@ -12,7 +12,7 @@ One command for everything. Read what the person typed after `/call-a-human:star
 ## With nothing typed: the menu
 
 Call `get_account` (it checks the connection) and `list_access_requests` together, then show a card and a picker
-in one message (TG 2026-12-17: ready to click). When a request is open, the card's first line says who is waiting
+in one message. When a request is open, the card's first line says who is waiting
 on what and why, with its `link` (a secure page; never take the value in chat). For a tool like GitHub or Stripe,
 offer `add_expert_seat`.
 
@@ -23,11 +23,11 @@ task is free too, right after it." when `team.free_task_available`), "Your free 
 work." when the call is used and `team.free_task_available` and `team.can_start_task`, "Your plan is active."
 when `team.plan` is set, otherwise "No plan yet."}
 
-TG 2026-12-19: call first, then task. Always present them in that order.
+Call first, then task. Always present them in that order.
 
 Also here: recaps of past calls · billing and plan · your team. Or just say what you need.
 
-**First run** (TG 2026-12-19): when `team.free_call_available` is true and `team.can_request` is true, they have
+**First run**: when `team.free_call_available` is true and `team.can_request` is true, they have
 not had a call yet, so keep it to one choice. Ask with `AskUserQuestion` (header `Start`, question "Ready for your
 free first call?"), options `Start your first call` ("An expert joins you on a live call, usually in 2–3 minutes")
 and `Not now` ("Nothing is sent"). Its typed row covers anything else. Start your first call: follow
